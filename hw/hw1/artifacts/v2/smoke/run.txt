@@ -1,0 +1,18 @@
+mode=smoke
+project=soldout-v2-smoke-1796568585-24733
+revision=52bffaf75c8f31f45c606cf3122dab421fb94300
+started_utc=2026-12-06T14:49:45Z
+seed_seats_per_event=4000
+psp_delay_ms=300
+psp_fail_rate=0
+eventbus_buffer=40000
+v2_rate=5
+v2_seconds=10
+v2_require_step=0
+storm_duration=2m
+storm_vus=1000
+command=soldout/tools/demo/v2-bench.sh smoke hw/hw1/artifacts/v2/smoke 
+Docker Compose version v5.8.1
+docker_cpus=16 docker_mem_bytes=7950168064 arch=x86_64
+Linux 6.18.58.1-microsoft-standard-WSL2
+exit=127

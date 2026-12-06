@@ -1,0 +1,1 @@
+{"checks":{"postgres":"ok","valkey":"ok"},"db_acquire_timeout":"2s","db_max_conns":40,"go":"go1.27.4","gomaxprocs":2,"gomemlimit":461373440,"numcpu":16,"pgbouncer":"PgBouncer 1.26.1","ready":true}
