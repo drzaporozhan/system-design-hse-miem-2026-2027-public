@@ -212,6 +212,19 @@ func (q *queries) GetOrderForUpdate(ctx context.Context, id uuid.UUID) (domain.O
 	return q.getOrder(ctx, "booking.get_order_locked", "o.id = $1", "", id)
 }
 
+// LockOrderStatus обновляет только изменяемые поля заказа под блокировкой строки.
+func (q *queries) LockOrderStatus(ctx context.Context, order *domain.Order) error {
+	err := q.db.QueryRow(ctx, `/* booking.lock_order_status */
+		SELECT status, updated_at FROM orders WHERE id = $1 FOR UPDATE`, order.ID).Scan(&order.Status, &order.UpdatedAt)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return api.ErrOrderNotFound
+	}
+	if err != nil {
+		return fmt.Errorf("booking/pg: заблокировать заказ для оплаты: %w", err)
+	}
+	return nil
+}
+
 // UpdateOrder — смена статуса.
 func (q *queries) UpdateOrder(ctx context.Context, o domain.Order) error {
 	tag, err := q.db.Exec(ctx, "/* booking.update_order */ UPDATE orders SET status = $2, updated_at = $3 WHERE id = $1", o.ID, o.Status, o.UpdatedAt)

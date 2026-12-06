@@ -117,7 +117,7 @@ func TestPricingStepWithConcurrentHoldAndPay(t *testing.T) {
 			if !scenario.holdFirst && !scenario.rollback {
 				repeat = make(chan error, 1)
 				go func() { repeat <- pay(svc, order.ID, "concurrent") }()
-				waitForPricingLock(t, ctx, pool, "booking.lock_order")
+				waitForPricingLock(t, ctx, pool, "booking.lock_order_status")
 			}
 			close(gate)
 			h := <-holds

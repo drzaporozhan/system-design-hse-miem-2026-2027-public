@@ -36,6 +36,7 @@ type Tx interface {
 	HoldsInOpenOrders(ctx context.Context, ids []uuid.UUID) (bool, error)
 	InsertOrder(ctx context.Context, o domain.Order) error
 	GetOrderForUpdate(ctx context.Context, id uuid.UUID) (domain.Order, error)
+	LockOrderStatus(ctx context.Context, order *domain.Order) error
 	UpdateOrder(ctx context.Context, o domain.Order) error
 	// AppendOutbox — событие в outbox в этой же транзакции (занятие 4): commit публикует, rollback отменяет.
 	AppendOutbox(ctx context.Context, e api.OrderPaidEvent) error
@@ -258,6 +259,15 @@ func (s *Service) PayOrder(ctx context.Context, in api.PayOrderInput) (_ api.Ord
 	return s.payOrder(ctx, in)
 }
 
+func lockPaymentOrder(ctx context.Context, tx Tx, order domain.Order) (domain.Order, error) {
+	if order.PricingVersion != domain.DynamicPricing {
+		return tx.GetOrderForUpdate(ctx, order.ID)
+	}
+	// Сумма и позиции фиксируются при создании заказа. После блокировки обновляем его состояние.
+	err := tx.LockOrderStatus(ctx, &order)
+	return order, err
+}
+
 func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order, error) {
 	order, err := s.store.GetOrder(ctx, in.OrderID)
 	if err != nil {
@@ -275,7 +285,7 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 	// 1. hold'ы ещё живы? иначе заказ истекает
 	now := s.now()
 	err = s.store.InTx(ctx, func(tx Tx) error {
-		o, err := tx.GetOrderForUpdate(ctx, in.OrderID)
+		o, err := lockPaymentOrder(ctx, tx, order)
 		if err != nil {
 			return err
 		}
@@ -326,7 +336,7 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 		// FR-4: при неудаче hold снимается
 		var freed []domain.Hold
 		err = s.store.InTx(ctx, func(tx Tx) error {
-			o, err := tx.GetOrderForUpdate(ctx, order.ID)
+			o, err := lockPaymentOrder(ctx, tx, order)
 			if err != nil {
 				return err
 			}
@@ -369,7 +379,7 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 	var paid domain.Order
 	var confirmed []domain.Hold
 	err = s.store.InTx(ctx, func(tx Tx) error {
-		o, err := tx.GetOrderForUpdate(ctx, order.ID)
+		o, err := lockPaymentOrder(ctx, tx, order)
 		if err != nil {
 			return err
 		}
