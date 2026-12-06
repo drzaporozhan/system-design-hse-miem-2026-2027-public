@@ -82,6 +82,10 @@ if [[ "$mode" == storm ]]; then
   status=0
   make storm "COMPOSE_OVERLAYS=$make_overlays" K6_OUT= STEP=control 2>&1 | tee "$out/k6.log" || status=$?
   curl -fsS "$api/metrics" | grep -E '^http_requests_total\{|^eventbus_queue_depth ' > "$out/http-metrics.prom"
+  "${compose[@]}" logs --no-color --no-log-prefix soldout 2>&1 |
+    awk '/level=(ERROR|WARN)|status=5[0-9][0-9]/' > "$out/server-errors.log"
+  "${compose[@]}" logs --no-color --no-log-prefix pgbouncer postgres 2>&1 |
+    awk 'tolower($0) ~ /timeout|error|closing|failed/' > "$out/db-events.log"
   printf 'exit=%s\n' "$status" >> "$out/run.txt"
   exit "$status"
 fi
