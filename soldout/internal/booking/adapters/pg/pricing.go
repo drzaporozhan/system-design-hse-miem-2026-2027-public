@@ -32,23 +32,18 @@ func (q *queries) HoldPrice(ctx context.Context, eventID, sectorID uuid.UUID) (i
 	return 0, 0, false, nil
 }
 
-// LockOrderSectors захватывает строки секторов в общем порядке до блокировки hold.
-func (q *queries) LockOrderSectors(ctx context.Context, eventID uuid.UUID, holdIDs []uuid.UUID) error {
-	_, err := q.db.Exec(ctx, `/* booking.lock_order_sectors */
-		SELECT sector_id FROM sector_pricing WHERE event_id = $1
-		AND sector_id IN (SELECT sector_id FROM holds WHERE id = ANY($2)) ORDER BY sector_id FOR UPDATE`, eventID, holdIDs)
-	if err != nil {
-		return fmt.Errorf("booking/pg: заблокировать секторы заказа: %w", err)
-	}
-	return nil
-}
-
-// CountPaidSeats учитывает позиции только в транзакции первого перехода заказа в paid.
-func (q *queries) CountPaidSeats(ctx context.Context, eventID uuid.UUID, holdIDs []uuid.UUID) error {
-	_, err := q.db.Exec(ctx, `/* booking.count_paid_seats */
-		UPDATE sector_pricing p SET paid_seats = p.paid_seats + s.seats
-		FROM (SELECT sector_id, count(*) AS seats FROM holds WHERE id = ANY($2) GROUP BY sector_id) s
-		WHERE p.event_id = $1 AND p.sector_id = s.sector_id`, eventID, holdIDs)
+// ApplySectorSales блокирует секторы в порядке идентификаторов и учитывает продажи в транзакции pay.
+func (q *queries) ApplySectorSales(ctx context.Context, eventID uuid.UUID, holdIDs []uuid.UUID) error {
+	_, err := q.db.Exec(ctx, `/* booking.apply_sector_sales */
+		WITH locked AS MATERIALIZED (
+			SELECT p.sector_id, s.seats FROM sector_pricing p
+			JOIN (SELECT sector_id, count(*) AS seats FROM holds WHERE id = ANY($2) GROUP BY sector_id) s
+				ON s.sector_id = p.sector_id
+			WHERE p.event_id = $1
+			ORDER BY p.sector_id FOR UPDATE OF p
+		)
+		UPDATE sector_pricing p SET paid_seats = p.paid_seats + locked.seats
+		FROM locked WHERE p.event_id = $1 AND p.sector_id = locked.sector_id`, eventID, holdIDs)
 	if err != nil {
 		return fmt.Errorf("booking/pg: учесть оплаченные места: %w", err)
 	}

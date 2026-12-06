@@ -28,8 +28,7 @@ type Tx interface {
 	CountUserHolds(ctx context.Context, eventID, userID uuid.UUID) (int, error)
 	SeatSold(ctx context.Context, eventID uuid.UUID, seatID int64) (bool, error)
 	HoldPrice(ctx context.Context, eventID, sectorID uuid.UUID) (baseMinor, paidSeats int64, enabled bool, err error)
-	LockOrderSectors(ctx context.Context, eventID uuid.UUID, holdIDs []uuid.UUID) error
-	CountPaidSeats(ctx context.Context, eventID uuid.UUID, holdIDs []uuid.UUID) error
+	ApplySectorSales(ctx context.Context, eventID uuid.UUID, holdIDs []uuid.UUID) error
 	InsertHold(ctx context.Context, h domain.Hold) error
 	GetHoldsForUpdate(ctx context.Context, ids []uuid.UUID) ([]domain.Hold, error)
 	UpdateHold(ctx context.Context, h domain.Hold) error
@@ -391,7 +390,8 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 			return api.ErrOrderNotPending
 		}
 		if o.PricingVersion == domain.DynamicPricing {
-			if err := tx.LockOrderSectors(ctx, o.EventID, o.HoldIDs); err != nil {
+			// Блокировки секторов берутся до hold. При ошибке подтверждения вся прибавка откатывается.
+			if err := tx.ApplySectorSales(ctx, o.EventID, o.HoldIDs); err != nil {
 				return err
 			}
 		}
@@ -421,11 +421,6 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 		}
 		if err := tx.UpdateOrder(ctx, o); err != nil {
 			return err
-		}
-		if o.PricingVersion == domain.DynamicPricing {
-			if err := tx.CountPaidSeats(ctx, o.EventID, o.HoldIDs); err != nil {
-				return err
-			}
 		}
 		// письмо (и любой другой потребитель) — через событие в той же транзакции, не вызовом после commit
 		if err := tx.AppendOutbox(ctx, api.OrderPaidEvent{

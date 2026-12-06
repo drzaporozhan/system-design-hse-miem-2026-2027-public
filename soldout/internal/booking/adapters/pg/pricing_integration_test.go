@@ -11,6 +11,7 @@ import (
 	bookingpg "github.com/nikolaysavelev/soldout/internal/booking/adapters/pg"
 	"github.com/nikolaysavelev/soldout/internal/booking/api"
 	"github.com/nikolaysavelev/soldout/internal/booking/app"
+	catalogapi "github.com/nikolaysavelev/soldout/internal/catalog/api"
 	"github.com/nikolaysavelev/soldout/internal/platform/db"
 	"github.com/nikolaysavelev/soldout/internal/platform/outbox"
 )
@@ -108,7 +109,7 @@ func TestPricingStepWithConcurrentHoldAndPay(t *testing.T) {
 			}
 			if scenario.holdFirst {
 				startPay(svc)
-				waitForPricingLock(t, ctx, pool, "booking.lock_order_sectors")
+				waitForPricingLock(t, ctx, pool, "booking.apply_sector_sales")
 			} else {
 				startHold(svc)
 				waitForPricingLock(t, ctx, pool, "booking.hold_price")
@@ -172,6 +173,76 @@ func TestPricingStepWithConcurrentHoldAndPay(t *testing.T) {
 	}
 }
 
+func TestConcurrentPayAcrossSectors(t *testing.T) {
+	ctx, pool := bookingTestDB(t)
+	event := uuid.New()
+	venue := uuid.MustParse("20000000-0000-4000-8000-000000000001")
+	first := uuid.MustParse("30000000-0000-4000-8000-0000000003e9")
+	second := uuid.MustParse("30000000-0000-4000-8000-0000000003ea")
+	if _, err := pool.Exec(ctx, `INSERT INTO events (id, name, venue_id, starts_at, sales_open_at, sales_state)
+		VALUES ($1, 'Тест двух секторов V2', $2, now(), now(), 'open')`, event, venue); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := pool.Exec(ctx, `INSERT INTO sector_pricing (event_id, sector_id, base_price_minor)
+		VALUES ($1, $2, 200000), ($1, $3, 100000)`, event, first, second); err != nil {
+		t.Fatal(err)
+	}
+	catalog := twoSectorCatalog{fakeCatalog: fakeCatalog{eventID: event, venueID: venue, sectorID: first}, second: second}
+	svc := app.New(bookingpg.New(pool), catalog, fakeQueue{}, fakePayment{}, fakeTickets{}, app.Options{HoldTTL: time.Minute}, slog.Default())
+	var orders []uuid.UUID
+	for _, seats := range [][2]int64{{1, 1001}, {1002, 2}} {
+		user := uuid.New()
+		var holdIDs []uuid.UUID
+		for _, seat := range seats {
+			hold, err := svc.CreateHold(ctx, api.CreateHoldInput{EventID: event, SeatID: seat, UserID: user, AdmissionToken: "ok"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			holdIDs = append(holdIDs, hold.ID)
+		}
+		order, _, err := svc.CreateOrder(ctx, api.CreateOrderInput{HoldIDs: holdIDs, UserID: user, IdempotencyKey: user.String()})
+		if err != nil || order.AmountMinor != 300000 {
+			t.Fatalf("заказ из двух секторов: %+v, %v", order, err)
+		}
+		orders = append(orders, order.ID)
+	}
+	start := make(chan struct{})
+	results := make(chan error, len(orders))
+	for _, orderID := range orders {
+		go func() {
+			<-start
+			_, err := svc.PayOrder(ctx, api.PayOrderInput{OrderID: orderID})
+			results <- err
+		}()
+	}
+	close(start)
+	for range orders {
+		if err := <-results; err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, sector := range []uuid.UUID{first, second} {
+		var sold int
+		err := pool.QueryRow(ctx, `SELECT paid_seats FROM sector_pricing WHERE event_id = $1 AND sector_id = $2`, event, sector).Scan(&sold)
+		if err != nil || sold != 2 {
+			t.Fatalf("сектор %s: оплачено мест %d, ожидалось 2: %v", sector, sold, err)
+		}
+	}
+}
+
+type twoSectorCatalog struct {
+	fakeCatalog
+	second uuid.UUID
+}
+
+func (c twoSectorCatalog) GetSeat(ctx context.Context, id int64) (catalogapi.Seat, error) {
+	seat, err := c.fakeCatalog.GetSeat(ctx, id)
+	if id > 1000 {
+		seat.SectorID = c.second
+	}
+	return seat, err
+}
+
 type recordingPayment struct{ charges chan api.ChargeRequest }
 
 func (p recordingPayment) Charge(ctx context.Context, req api.ChargeRequest) (api.ChargeResult, error) {
@@ -205,8 +276,8 @@ func (tx pricingBarrierTx) HoldPrice(ctx context.Context, eventID, sectorID uuid
 	return base, sold, enabled, err
 }
 
-func (tx pricingBarrierTx) CountPaidSeats(ctx context.Context, eventID uuid.UUID, holdIDs []uuid.UUID) error {
-	if err := tx.Tx.CountPaidSeats(ctx, eventID, holdIDs); err != nil {
+func (tx pricingBarrierTx) AppendOutbox(ctx context.Context, event api.OrderPaidEvent) error {
+	if err := tx.Tx.AppendOutbox(ctx, event); err != nil {
 		return err
 	}
 	if !tx.afterHoldPrice {
