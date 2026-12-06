@@ -9,6 +9,8 @@ rate=${V2_RATE:-5}
 seconds=${V2_SECONDS:-180}
 require_step=1
 if [[ "$mode" == smoke ]]; then seconds=${V2_SECONDS:-10}; require_step=0; fi
+pool_size=${V2_PG_POOL_SIZE:-40}
+case "$pool_size" in 20|40) ;; *) echo 'V2_PG_POOL_SIZE должен быть равен 20 или 40' >&2; exit 2 ;; esac
 root=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
 mkdir -- "$destination"
 out=$(realpath -- "$destination")
@@ -21,6 +23,9 @@ export STORM_DURATION=2m EVENT_ID=10000000-0000-4000-8000-000000000001
 export VERSION=$(git -C "$root" rev-parse --short HEAD)
 export GOBIN=${GOBIN:-/tmp}
 
+sed "s/^default_pool_size = .*/default_pool_size = $pool_size/" \
+  "$root/soldout/compose/pgbouncer/pgbouncer.ini" > "$out/pgbouncer.ini"
+
 cat > "$out/isolated.yml" <<EOF
 services:
   postgres:
@@ -29,6 +34,8 @@ services:
     ports: !reset []
   pgbouncer:
     ports: !reset []
+    volumes:
+      - '$out/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini:ro'
   mailgw:
     ports: !reset []
   notifier:
@@ -63,6 +70,7 @@ trap cleanup EXIT
   printf 'started_utc=%s\n' "$(date -u +%FT%TZ)"
   printf 'seed_seats_per_event=%s\npsp_delay_ms=%s\npsp_fail_rate=%s\neventbus_buffer=%s\n' \
     "$SEED_SEATS_PER_EVENT" "$PSP_DELAY_MS" "$PSP_FAIL_RATE" "$EVENTBUS_BUFFER"
+  printf 'pgbouncer_default_pool_size=%s\npgbouncer_query_wait_timeout_s=5\n' "$pool_size"
   printf 'v2_rate=%s\nv2_seconds=%s\nv2_require_step=%s\nstorm_duration=%s\nstorm_vus=1000\n' "$rate" "$seconds" "$require_step" "$STORM_DURATION"
   printf 'command='; printf '%q ' "$0" "$mode" "$destination"; printf '\n'
   sha256sum k6/v2.js tools/demo/v2-bench.sh tools/demo/v2-event.sql
@@ -85,7 +93,7 @@ if [[ "$mode" == storm ]]; then
   "${compose[@]}" logs --no-color --no-log-prefix soldout 2>&1 |
     awk '/level=(ERROR|WARN)|status=5[0-9][0-9]/' > "$out/server-errors.log"
   "${compose[@]}" logs --no-color --no-log-prefix pgbouncer postgres 2>&1 |
-    awk 'tolower($0) ~ /timeout|error|closing|failed/' > "$out/db-events.log"
+    awk 'tolower($0) ~ /timeout|error|closing|failed/ && !/duplicate key/' > "$out/db-events.log"
   printf 'exit=%s\n' "$status" >> "$out/run.txt"
   exit "$status"
 fi
