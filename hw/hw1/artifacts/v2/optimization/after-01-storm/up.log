@@ -1,0 +1,262 @@
+ Image soldout-postgres:17-hypopg Building 
+ Image soldout:lesson-4 Building 
+ Image soldout-mailgw:lesson-4 Building 
+ Image soldout-notifier:lesson-4 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.32kB done
+#1 DONE 0.0s
+
+#2 [postgres internal] load build definition from Dockerfile
+#2 transferring dockerfile: 631B done
+#2 DONE 0.0s
+
+#3 [mailgw internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.28kB done
+#3 DONE 0.0s
+
+#4 [postgres internal] load metadata for docker.io/library/postgres:17-alpine
+#4 DONE 0.0s
+
+#5 [postgres internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [postgres 1/2] FROM docker.io/library/postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+#6 resolve docker.io/library/postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73 0.0s done
+#6 DONE 0.0s
+
+#7 [postgres 2/2] RUN apk add --no-cache --virtual .build-deps git build-base     && git clone --depth 1 --branch 1.4.2 https://github.com/HypoPG/hypopg.git /tmp/hypopg     && cd /tmp/hypopg && make with_llvm=no && make install with_llvm=no     && rm -rf /tmp/hypopg && apk del .build-deps
+#7 CACHED
+
+#8 [postgres] exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:78c6ed841b2ad07c3c63ecf35c820b65c3ec6ee1bd93d7b29fcfdfda7b2682c0 0.0s done
+#8 exporting config sha256:15a688f7bbe31be0668ed03127ab562bc3728767363405a1d256c1986554a251 0.0s done
+#8 exporting attestation manifest sha256:6e8fd18289aca2c6fdb9f4c511b6efd58c56d026f6f92d166373b5755e3e43ea 0.0s done
+#8 exporting manifest list sha256:27648f24e085735a08233a4724ff18247c6f11c844fa22a65026edb4fb1b9790 0.0s done
+#8 naming to docker.io/library/soldout-postgres:17-hypopg done
+#8 unpacking to docker.io/library/soldout-postgres:17-hypopg done
+#8 DONE 0.1s
+
+#9 [mailgw] resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#9 ...
+
+#10 [postgres] resolving provenance for metadata file
+#10 DONE 0.0s
+
+#9 [mailgw] resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#9 DONE 0.9s
+
+#11 [soldout] docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#11 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#11 CACHED
+
+#12 [soldout internal] load build definition from Dockerfile
+#12 transferring dockerfile: 1.28kB done
+#12 DONE 0.0s
+
+#13 [notifier internal] load build definition from Dockerfile
+#13 transferring dockerfile: 1.28kB done
+#13 DONE 0.0s
+
+#14 [mailgw internal] load build definition from Dockerfile
+#14 transferring dockerfile: 1.28kB done
+#14 DONE 0.0s
+
+#15 [soldout internal] load metadata for docker.io/library/golang:1.27-alpine
+#15 DONE 0.8s
+
+#16 [notifier internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#16 DONE 0.7s
+
+#17 [soldout internal] load .dockerignore
+#17 transferring context: 87B done
+#17 DONE 0.0s
+
+#18 [mailgw internal] load .dockerignore
+#18 transferring context: 87B done
+#18 DONE 0.0s
+
+#19 [notifier internal] load .dockerignore
+#19 transferring context: 87B done
+#19 DONE 0.0s
+
+#20 [notifier build 1/6] FROM docker.io/library/golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#20 resolve docker.io/library/golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 0.0s done
+#20 DONE 0.0s
+
+#21 [notifier stage-1 1/5] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#21 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
+#21 DONE 0.0s
+
+#22 [mailgw internal] load build context
+#22 transferring context: 10.26kB 0.0s done
+#22 DONE 0.0s
+
+#23 [notifier internal] load build context
+#23 transferring context: 10.26kB 0.0s done
+#23 DONE 0.0s
+
+#24 [soldout internal] load build context
+#24 transferring context: 10.26kB 0.0s done
+#24 DONE 0.0s
+
+#25 [mailgw stage-1 3/5] COPY --from=build /out/invariant-checker /invariant-checker
+#25 CACHED
+
+#26 [mailgw build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     go build -ldflags="-s -w -X main.version=dev" -o /out/soldout ./cmd/soldout &&     go build -ldflags="-s -w" -o /out/invariant-checker ./tools/invariant-checker &&     go build -ldflags="-s -w" -o /out/mailgw ./cmd/mailgw &&     go build -ldflags="-s -w -X main.version=dev" -o /out/notifier ./cmd/notifier
+#26 CACHED
+
+#27 [mailgw build 3/6] COPY go.mod go.sum ./
+#27 CACHED
+
+#28 [mailgw stage-1 2/5] COPY --from=build /out/soldout /soldout
+#28 CACHED
+
+#29 [mailgw build 5/6] COPY . .
+#29 CACHED
+
+#30 [mailgw build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#30 CACHED
+
+#31 [mailgw stage-1 4/5] COPY --from=build /out/mailgw /mailgw
+#31 CACHED
+
+#32 [soldout build 2/6] WORKDIR /src
+#32 CACHED
+
+#33 [soldout stage-1 4/5] COPY --from=build /out/mailgw /mailgw
+#33 CACHED
+
+#34 [soldout build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     go build -ldflags="-s -w -X main.version=422b149" -o /out/soldout ./cmd/soldout &&     go build -ldflags="-s -w" -o /out/invariant-checker ./tools/invariant-checker &&     go build -ldflags="-s -w" -o /out/mailgw ./cmd/mailgw &&     go build -ldflags="-s -w -X main.version=422b149" -o /out/notifier ./cmd/notifier
+#34 CACHED
+
+#35 [soldout build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#35 CACHED
+
+#36 [soldout stage-1 3/5] COPY --from=build /out/invariant-checker /invariant-checker
+#36 CACHED
+
+#37 [soldout build 5/6] COPY . .
+#37 CACHED
+
+#38 [soldout build 3/6] COPY go.mod go.sum ./
+#38 CACHED
+
+#39 [soldout stage-1 2/5] COPY --from=build /out/soldout /soldout
+#39 CACHED
+
+#40 [mailgw stage-1 5/5] COPY --from=build /out/notifier /notifier
+#40 CACHED
+
+#41 [soldout stage-1 5/5] COPY --from=build /out/notifier /notifier
+#41 CACHED
+
+#42 [notifier] exporting to image
+#42 exporting layers done
+#42 exporting manifest sha256:a474b71ed6535ef961575b75f60b692b848fe7388c5b6779d1eab37a5a02d2a3 0.0s done
+#42 exporting config sha256:5e1ad45fbcdc8674f497b442f602b1e2c2c143d43b16eeac4f0a6731b420d81b
+#42 exporting config sha256:5e1ad45fbcdc8674f497b442f602b1e2c2c143d43b16eeac4f0a6731b420d81b 0.0s done
+#42 exporting attestation manifest sha256:66b3d3b6b0af7e8b621a9008a284e0a3cafc36b9775616ef11e5b774b73b8b1c 0.0s done
+#42 exporting manifest list sha256:4e202a924e80f207979affaef98c79d74d93627d9f3b55c874a2de2e02afda7e 0.0s done
+#42 naming to docker.io/library/soldout-notifier:lesson-4 done
+#42 unpacking to docker.io/library/soldout-notifier:lesson-4
+#42 unpacking to docker.io/library/soldout-notifier:lesson-4 done
+#42 DONE 0.2s
+
+#43 [soldout] exporting to image
+#43 exporting layers done
+#43 exporting manifest sha256:ba069cbaf9f8ccff64e24891bc189afb1c027930f21f020c962cda1312dd85e1 0.0s done
+#43 exporting config sha256:65a2246573b558515337e1192e01e362f454b8e27d16d8d89b215dbcc18dbf1d 0.0s done
+#43 exporting attestation manifest sha256:767674dd51a4f1e595cf11264f4881c9514e3cfa4ae7367220159b142f60d623 0.0s done
+#43 exporting manifest list sha256:9c26e53e27f7e6069fc2d59f6aedceed45e5a4d0563ce4a3b1f65ed34ab52984 0.0s done
+#43 naming to docker.io/library/soldout:lesson-4 done
+#43 unpacking to docker.io/library/soldout:lesson-4 done
+#43 DONE 0.2s
+
+#44 [mailgw] exporting to image
+#44 exporting layers done
+#44 exporting manifest sha256:a4b8dc051f641795bb71a0bba740984f375d2e68dab5b41744d4bf4c65b88500 0.0s done
+#44 exporting config sha256:01b930a8412998005e25c9a6d59e83c3b688828ec9d6bedbd6d2c573c2c00d3d 0.0s done
+#44 exporting attestation manifest sha256:06ca0f11d54f7dd33d3969f517140f97d056c2e191341eb1c540af2392266fe9 0.0s done
+#44 exporting manifest list sha256:7746ac0338f5d46e92d06be66c77058bd09f53be5cafbe51eeefe44e50c7f935 0.0s done
+#44 naming to docker.io/library/soldout-mailgw:lesson-4 done
+#44 unpacking to docker.io/library/soldout-mailgw:lesson-4 done
+#44 DONE 0.2s
+
+#45 [soldout] resolving provenance for metadata file
+#45 DONE 0.0s
+
+#46 [notifier] resolving provenance for metadata file
+#46 DONE 0.0s
+
+#47 [mailgw] resolving provenance for metadata file
+#47 DONE 0.0s
+ Image soldout-postgres:17-hypopg Built 
+ Image soldout:lesson-4 Built 
+ Image soldout-mailgw:lesson-4 Built 
+ Image soldout-notifier:lesson-4 Built 
+ Volume soldout-v2-storm-1796571067-34721_pgdata Creating 
+ Volume soldout-v2-storm-1796571067-34721_tempo-data Creating 
+ Network soldout-v2-storm-1796571067-34721_default Creating 
+ Volume soldout-v2-storm-1796571067-34721_pgdata Created 
+ Volume soldout-v2-storm-1796571067-34721_tempo-data Created 
+ Network soldout-v2-storm-1796571067-34721_default Created 
+ Container soldout-v2-storm-1796571067-34721-mailgw-1 Creating 
+ Container soldout-v2-storm-1796571067-34721-valkey-1 Creating 
+ Container soldout-v2-storm-1796571067-34721-postgres-1 Creating 
+ Container soldout-v2-storm-1796571067-34721-tempo-1 Creating 
+ Container soldout-v2-storm-1796571067-34721-valkey-1 Created 
+ Container soldout-v2-storm-1796571067-34721-tempo-1 Created 
+ Container soldout-v2-storm-1796571067-34721-otel-collector-1 Creating 
+ Container soldout-v2-storm-1796571067-34721-postgres-1 Created 
+ Container soldout-v2-storm-1796571067-34721-pgbouncer-1 Creating 
+ Container soldout-v2-storm-1796571067-34721-mailgw-1 Created 
+ Container soldout-v2-storm-1796571067-34721-otel-collector-1 Created 
+ Container soldout-v2-storm-1796571067-34721-pgbouncer-1 Created 
+ Container soldout-v2-storm-1796571067-34721-soldout-1 Creating 
+ Container soldout-v2-storm-1796571067-34721-soldout-1 Created 
+ Container soldout-v2-storm-1796571067-34721-notifier-1 Creating 
+ Container soldout-v2-storm-1796571067-34721-notifier-1 Created 
+ Container soldout-v2-storm-1796571067-34721-mailgw-1 Starting 
+ Container soldout-v2-storm-1796571067-34721-valkey-1 Starting 
+ Container soldout-v2-storm-1796571067-34721-postgres-1 Starting 
+ Container soldout-v2-storm-1796571067-34721-tempo-1 Starting 
+ Container soldout-v2-storm-1796571067-34721-mailgw-1 Started 
+ Container soldout-v2-storm-1796571067-34721-mailgw-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-valkey-1 Started 
+ Container soldout-v2-storm-1796571067-34721-valkey-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-postgres-1 Started 
+ Container soldout-v2-storm-1796571067-34721-postgres-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-tempo-1 Started 
+ Container soldout-v2-storm-1796571067-34721-otel-collector-1 Starting 
+ Container soldout-v2-storm-1796571067-34721-otel-collector-1 Started 
+ Container soldout-v2-storm-1796571067-34721-mailgw-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-valkey-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-postgres-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-pgbouncer-1 Starting 
+ Container soldout-v2-storm-1796571067-34721-pgbouncer-1 Started 
+ Container soldout-v2-storm-1796571067-34721-pgbouncer-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-pgbouncer-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-soldout-1 Starting 
+ Container soldout-v2-storm-1796571067-34721-soldout-1 Started 
+ Container soldout-v2-storm-1796571067-34721-soldout-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-soldout-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-notifier-1 Starting 
+ Container soldout-v2-storm-1796571067-34721-notifier-1 Started 
+ Container soldout-v2-storm-1796571067-34721-tempo-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-pgbouncer-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-postgres-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-notifier-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-valkey-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-mailgw-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-otel-collector-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-soldout-1 Waiting 
+ Container soldout-v2-storm-1796571067-34721-postgres-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-pgbouncer-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-soldout-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-tempo-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-otel-collector-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-mailgw-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-valkey-1 Healthy 
+ Container soldout-v2-storm-1796571067-34721-notifier-1 Healthy 

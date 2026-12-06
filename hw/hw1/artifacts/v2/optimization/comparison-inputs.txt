@@ -1,0 +1,26 @@
+Identical benchmark inputs in all three runs
+hw/hw1/artifacts/v2/baseline-p40
+hw/hw1/artifacts/v2/optimization/after-01-v2
+hw/hw1/artifacts/v2/optimization/after-02-v2
+seed.csv sha256=109CAF65F4940AC1A9E6D5EDAD25E6F8A96F7A750990FAAD50B4B9DDE11034A9
+pgbouncer.ini sha256=FAAFBF897BF9E24537F6D73206687B7EC339ACB794CA05FE28D8658CC7B6602C
+seed_seats_per_event=4000
+psp_delay_ms=300
+psp_fail_rate=0
+eventbus_buffer=40000
+pgbouncer_default_pool_size=40
+pgbouncer_query_wait_timeout_s=5
+v2_rate=5
+v2_seconds=180
+v2_require_step=1
+c5902356f57448f9184d5ac707634a195d18491193522e448d1e0f38a54905fc  k6/v2.js
+56db437ae43f0ff5c867b6f50f392c621fe6527c935bf4b8ed99d1dcbf04a236  tools/demo/v2-bench.sh
+bef76c67250f188838b99d9b757b2ef78e9e8785fd69178f21eb51d111ac27ef  tools/demo/v2-event.sql
+ mailgw-1 cpus=250000000 memory=67108864
+ notifier-1 cpus=500000000 memory=134217728
+ otel-collector-1 cpus=500000000 memory=402653184
+ pgbouncer-1 cpus=500000000 memory=0
+ postgres-1 cpus=1000000000 memory=536870912
+ soldout-1 cpus=2000000000 memory=536870912
+ tempo-1 cpus=500000000 memory=1610612736
+ valkey-1 cpus=500000000 memory=0

@@ -1,0 +1,6 @@
+calls,total_exec_ms,mean_exec_ms,rows,query
+900,148.520,0.165,900,"/* booking.insert_hold */ INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)"
+1800,134.247,0.075,1800,"/* catalog.projection_upsert */ INSERT INTO catalog_seat_state (event_id, seat_id, sector_id, state, version, updated_at) VALUES ($1, $2, $3, $4, $5, now()) ON CONFLICT (event_id, seat_id) DO UPDATE SET state = EXCLUDED.state, version = EXCLUDED.version, updated_at = now()"
+1800,107.010,0.059,1800,"/* catalog.bump_sector_version */ INSERT INTO catalog_sector_version (event_id, sector_id, version, updated_at) VALUES ($1, $2, $3, now()) ON CONFLICT (event_id, sector_id) DO UPDATE SET version = catalog_sector_version.version + $4, updated_at = now() RETURNING version"
+900,102.308,0.114,900,"/* booking.insert_order_item */ INSERT INTO order_items (order_id, hold_id) VALUES ($1, $2)"
+902,91.120,0.101,900,"/* notifier.processed_insert */ INSERT INTO notifier.processed_events (event_id, consumer) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING $3"
