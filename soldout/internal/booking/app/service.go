@@ -27,6 +27,9 @@ type Tx interface {
 	LockSeat(ctx context.Context, eventID uuid.UUID, seatID int64) error
 	CountUserHolds(ctx context.Context, eventID, userID uuid.UUID) (int, error)
 	SeatSold(ctx context.Context, eventID uuid.UUID, seatID int64) (bool, error)
+	HoldPrice(ctx context.Context, eventID, sectorID uuid.UUID) (baseMinor, paidSeats int64, enabled bool, err error)
+	LockOrderSectors(ctx context.Context, eventID uuid.UUID, holdIDs []uuid.UUID) error
+	CountPaidSeats(ctx context.Context, eventID uuid.UUID, holdIDs []uuid.UUID) error
 	InsertHold(ctx context.Context, h domain.Hold) error
 	GetHoldsForUpdate(ctx context.Context, ids []uuid.UUID) ([]domain.Hold, error)
 	UpdateHold(ctx context.Context, h domain.Hold) error
@@ -137,6 +140,17 @@ func (s *Service) CreateHold(ctx context.Context, in api.CreateHoldInput) (api.H
 		}
 		if sold {
 			return api.ErrSeatSold
+		}
+		base, paidSeats, enabled, err := tx.HoldPrice(ctx, in.EventID, seat.SectorID)
+		if err != nil {
+			return err
+		}
+		if enabled {
+			price, err := domain.SeatPrice(base, paidSeats)
+			if err != nil {
+				return fmt.Errorf("booking: цена сектора %s: %w", seat.SectorID, err)
+			}
+			hold.SectorID, hold.PriceMinor = &seat.SectorID, &price
 		}
 		return tx.InsertHold(ctx, hold) // I1: uniq_active_hold → ErrSeatHeld
 	})
@@ -265,8 +279,12 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 		if err != nil {
 			return err
 		}
-		if o.Status != api.OrderPending {
+		if o.Status == api.OrderPaid {
+			order = o
 			return nil
+		}
+		if o.Status != api.OrderPending {
+			return api.ErrOrderNotPending
 		}
 		holds, err := tx.GetHoldsForUpdate(ctx, o.HoldIDs)
 		if err != nil {
@@ -288,10 +306,15 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 	if err != nil {
 		return api.Order{}, err
 	}
+	if order.Status == api.OrderPaid {
+		return order.ToAPI(), s.issueTickets(ctx, order)
+	}
 
 	// 2. платёж (идемпотентен по ключу; повтор с тем же ключом не списывает второй раз)
 	key := in.IdempotencyKey
-	if key == "" {
+	if order.PricingVersion == domain.DynamicPricing {
+		key = "v2:order:" + order.ID.String()
+	} else if key == "" {
 		key = "order:" + order.ID.String()
 	}
 	res, err := s.payment.Charge(ctx, api.ChargeRequest{OrderID: order.ID, UserID: order.UserID, AmountMinor: order.AmountMinor, IdempotencyKey: key})
@@ -354,6 +377,14 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 			paid = o
 			return nil
 		}
+		if o.Status != api.OrderPending {
+			return api.ErrOrderNotPending
+		}
+		if o.PricingVersion == domain.DynamicPricing {
+			if err := tx.LockOrderSectors(ctx, o.EventID, o.HoldIDs); err != nil {
+				return err
+			}
+		}
 		holds, err := tx.GetHoldsForUpdate(ctx, o.HoldIDs)
 		if err != nil {
 			return err
@@ -380,6 +411,11 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 		}
 		if err := tx.UpdateOrder(ctx, o); err != nil {
 			return err
+		}
+		if o.PricingVersion == domain.DynamicPricing {
+			if err := tx.CountPaidSeats(ctx, o.EventID, o.HoldIDs); err != nil {
+				return err
+			}
 		}
 		// письмо (и любой другой потребитель) — через событие в той же транзакции, не вызовом после commit
 		if err := tx.AppendOutbox(ctx, api.OrderPaidEvent{

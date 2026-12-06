@@ -186,9 +186,11 @@ paths:
       tags: [booking]
       summary: Оплатить заказ
       description: |
-        Вызывает платёжный эмулятор (`PSP_FAIL_RATE`, `PSP_DELAY_MS`). При успехе hold'ы подтверждаются,
-        синхронно выпускаются билеты и уведомление (занятие 1); заказ → `paid`. При отказе hold'ы освобождаются, заказ → `failed`.
-        Повторный вызов для оплаченного заказа идемпотентен.
+        Вызывает платёжный эмулятор (`PSP_FAIL_RATE`, `PSP_DELAY_MS`) с сохранённой суммой заказа.
+        При успехе hold'ы подтверждаются, заказ переходит в `paid`, а `OrderPaidEvent` записывается в outbox.
+        Для заказа V2 места учитываются в продажах секторов в той же транзакции. Билеты выпускаются после коммита.
+        При отказе hold'ы освобождаются, заказ переходит в `failed`.
+        Повторный вызов для оплаченного заказа возвращает сохранённый результат и не меняет счётчики.
       parameters:
         - { $ref: "#/components/parameters/UUIDPath" }
         - name: Idempotency-Key
@@ -340,6 +342,11 @@ components:
         event_id: { type: string, format: uuid }
         seat_id: { type: integer, format: int64 }
         user_id: { type: string, format: uuid }
+        price_minor:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Цена в копейках, зафиксированная при создании брони V2. Присутствует у броней V2.
         status: { type: string, enum: [active, released, confirmed] }
         expires_at: { type: string, format: date-time }
         created_at: { type: string, format: date-time }
@@ -351,7 +358,10 @@ components:
         user_id: { type: string, format: uuid }
         status: { type: string, enum: [pending, paid, failed, expired] }
         amount: { type: string, example: "5000.00" }
-        amount_minor: { type: integer, format: int64 }
+        amount_minor:
+          type: integer
+          format: int64
+          description: Для заказа V2 равна сумме цен, зафиксированных в бронях.
         hold_ids: { type: array, items: { type: string, format: uuid } }
         seat_ids: { type: array, items: { type: integer, format: int64 } }
         created_at: { type: string, format: date-time }

@@ -5,8 +5,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"strconv"
-	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -96,9 +94,9 @@ func (q *queries) SeatSold(ctx context.Context, eventID uuid.UUID, seatID int64)
 // InsertHold — новый hold; нарушение uniq_active_hold / holds_taken_uidx → ErrSeatHeld.
 func (q *queries) InsertHold(ctx context.Context, h domain.Hold) error {
 	_, err := q.db.Exec(ctx, `/* booking.insert_hold */
-		INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-		h.ID, h.EventID, h.SeatID, h.UserID, h.Status, h.ExpiresAt, h.CreatedAt)
+		INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+		h.ID, h.EventID, h.SeatID, h.UserID, h.Status, h.ExpiresAt, h.CreatedAt, h.SectorID, h.PriceMinor)
 	if db.IsUniqueViolation(err, "") {
 		return api.ErrSeatHeld
 	}
@@ -108,11 +106,11 @@ func (q *queries) InsertHold(ctx context.Context, h domain.Hold) error {
 	return nil
 }
 
-const holdCols = "id, event_id, seat_id, user_id, status, expires_at, created_at"
+const holdCols = "id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor"
 
 func scanHold(row pgx.Row) (domain.Hold, error) {
 	var h domain.Hold
-	err := row.Scan(&h.ID, &h.EventID, &h.SeatID, &h.UserID, &h.Status, &h.ExpiresAt, &h.CreatedAt)
+	err := row.Scan(&h.ID, &h.EventID, &h.SeatID, &h.UserID, &h.Status, &h.ExpiresAt, &h.CreatedAt, &h.SectorID, &h.PriceMinor)
 	return h, err
 }
 
@@ -162,9 +160,9 @@ func (q *queries) HoldsInOpenOrders(ctx context.Context, ids []uuid.UUID) (bool,
 // InsertOrder — заказ и позиции; дубль idempotency_key → ErrIdempotencyConflict.
 func (q *queries) InsertOrder(ctx context.Context, o domain.Order) error {
 	_, err := q.db.Exec(ctx, `/* booking.insert_order */
-		INSERT INTO orders (id, event_id, user_id, status, amount, idempotency_key, created_at, updated_at)
-		VALUES ($1, $2, $3, $4, $5::numeric, $6, $7, $8)`,
-		o.ID, o.EventID, o.UserID, o.Status, o.AmountString(), o.IdempotencyKey, o.CreatedAt, o.UpdatedAt)
+		INSERT INTO orders (id, event_id, user_id, status, amount_minor, idempotency_key, created_at, updated_at, pricing_version)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+		o.ID, o.EventID, o.UserID, o.Status, o.AmountMinor, o.IdempotencyKey, o.CreatedAt, o.UpdatedAt, o.PricingVersion)
 	if db.IsUniqueViolation(err, "orders_idempotency_key_key") {
 		return api.ErrIdempotencyConflict
 	}
@@ -179,7 +177,7 @@ func (q *queries) InsertOrder(ctx context.Context, o domain.Order) error {
 	return nil
 }
 
-const orderSelect = `SELECT o.id, o.event_id, o.user_id, o.status, o.amount::text, o.idempotency_key, o.created_at, o.updated_at,
+const orderSelect = `SELECT o.id, o.event_id, o.user_id, o.status, o.amount_minor, o.idempotency_key, o.created_at, o.updated_at, o.pricing_version,
 		coalesce(array_agg(oi.hold_id ORDER BY h.id) FILTER (WHERE oi.hold_id IS NOT NULL), '{}'),
 		coalesce(array_agg(h.seat_id ORDER BY h.id) FILTER (WHERE h.seat_id IS NOT NULL), '{}')
 	FROM orders o
@@ -188,23 +186,9 @@ const orderSelect = `SELECT o.id, o.event_id, o.user_id, o.status, o.amount::tex
 
 func scanOrder(row pgx.Row) (domain.Order, error) {
 	var o domain.Order
-	var amount string
-	err := row.Scan(&o.ID, &o.EventID, &o.UserID, &o.Status, &amount, &o.IdempotencyKey, &o.CreatedAt, &o.UpdatedAt, &o.HoldIDs, &o.SeatIDs)
-	if err != nil {
-		return o, err
-	}
-	o.AmountMinor, err = parseMinor(amount)
+	err := row.Scan(&o.ID, &o.EventID, &o.UserID, &o.Status, &o.AmountMinor, &o.IdempotencyKey, &o.CreatedAt, &o.UpdatedAt,
+		&o.PricingVersion, &o.HoldIDs, &o.SeatIDs)
 	return o, err
-}
-
-func parseMinor(amount string) (int64, error) {
-	whole, frac, _ := strings.Cut(amount, ".")
-	frac = (frac + "00")[:2]
-	n, err := strconv.ParseInt(whole+frac, 10, 64)
-	if err != nil {
-		return 0, fmt.Errorf("booking/pg: amount %q: %w", amount, err)
-	}
-	return n, nil
 }
 
 func (q *queries) getOrder(ctx context.Context, name, where, lock string, arg any) (domain.Order, error) {

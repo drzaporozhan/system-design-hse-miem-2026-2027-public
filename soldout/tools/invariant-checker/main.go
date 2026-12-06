@@ -69,6 +69,27 @@ var invariantI5 = invariant{"I5", "каждому paid заказу — ровн
 		) n ON n.order_id = o.id::text
 		WHERE o.status = 'paid' AND coalesce(n.n, 0) <> 1`}
 
+var invariantI7 = invariant{"I7", "сумма заказа V2 совпадает с суммой сохранённых цен hold", `
+		SELECT count(*) FROM (
+			SELECT o.id FROM orders o
+			LEFT JOIN order_items oi ON oi.order_id = o.id
+			LEFT JOIN holds h ON h.id = oi.hold_id
+			WHERE o.pricing_version = 2
+			GROUP BY o.id, o.amount_minor
+			HAVING count(*) FILTER (WHERE h.price_minor IS NULL) > 0
+				OR o.amount_minor IS DISTINCT FROM sum(h.price_minor)
+		) violations`}
+
+var invariantI8 = invariant{"I8", "счётчик сектора V2 совпадает с оплаченными позициями", `
+		SELECT count(*) FROM sector_pricing p
+		LEFT JOIN (
+			SELECT h.event_id, h.sector_id, count(*) AS seats FROM orders o
+			JOIN order_items oi ON oi.order_id = o.id JOIN holds h ON h.id = oi.hold_id
+			WHERE o.status = 'paid' AND o.pricing_version = 2
+			GROUP BY h.event_id, h.sector_id
+		) sold ON p.event_id = sold.event_id AND p.sector_id = sold.sector_id
+		WHERE p.paid_seats <> coalesce(sold.seats, 0)`}
+
 func main() {
 	dsn := flag.String("dsn", os.Getenv("DATABASE_URL"), "строка подключения PostgreSQL (или DATABASE_URL)")
 	withI5 := flag.Bool("i5", false, "проверять I5 (уведомления; актуально с занятия 3)")
@@ -95,6 +116,7 @@ func main() {
 	if *withI5 {
 		checks = append(checks, invariantI5)
 	}
+	checks = append(checks, invariantI7, invariantI8)
 
 	tw := tabwriter.NewWriter(os.Stdout, 0, 4, 2, ' ', 0)
 	fmt.Fprintln(tw, "ID\tИнвариант\tНарушений\tСтатус")

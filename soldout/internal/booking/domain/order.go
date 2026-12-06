@@ -16,12 +16,18 @@ type Order struct {
 	UserID         uuid.UUID
 	Status         api.OrderStatus
 	AmountMinor    int64
+	PricingVersion int16
 	HoldIDs        []uuid.UUID
 	SeatIDs        []int64
 	IdempotencyKey string
 	CreatedAt      time.Time
 	UpdatedAt      time.Time
 }
+
+const (
+	FixedPricing   int16 = 1
+	DynamicPricing int16 = 2
+)
 
 // NewOrder собирает заказ из hold'ов. Правила: 1..4 hold, все usable, один пользователь, одно мероприятие.
 func NewOrder(holds []Hold, userID uuid.UUID, idempotencyKey string, pricePerSeatMinor int64, now time.Time) (Order, error) {
@@ -37,7 +43,10 @@ func NewOrder(holds []Hold, userID uuid.UUID, idempotencyKey string, pricePerSea
 	eventID := holds[0].EventID
 	o := Order{
 		ID: uuid.New(), EventID: eventID, UserID: userID, Status: api.OrderPending,
-		IdempotencyKey: idempotencyKey, CreatedAt: now, UpdatedAt: now,
+		PricingVersion: FixedPricing, IdempotencyKey: idempotencyKey, CreatedAt: now, UpdatedAt: now,
+	}
+	if holds[0].PriceMinor != nil {
+		o.PricingVersion = DynamicPricing
 	}
 	seen := map[uuid.UUID]bool{}
 	for _, h := range holds {
@@ -56,8 +65,15 @@ func NewOrder(holds []Hold, userID uuid.UUID, idempotencyKey string, pricePerSea
 		}
 		o.HoldIDs = append(o.HoldIDs, h.ID)
 		o.SeatIDs = append(o.SeatIDs, h.SeatID)
+		if (h.PriceMinor != nil) != (o.PricingVersion == DynamicPricing) {
+			return Order{}, api.ErrHoldsMismatch
+		}
+		if h.PriceMinor != nil {
+			o.AmountMinor += *h.PriceMinor
+		} else {
+			o.AmountMinor += pricePerSeatMinor
+		}
 	}
-	o.AmountMinor = int64(len(holds)) * pricePerSeatMinor
 	return o, nil
 }
 

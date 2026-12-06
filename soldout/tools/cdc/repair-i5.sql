@@ -3,7 +3,7 @@
 -- Так чинится след make break-goroutine: пока письма шли не через outbox, повторить их было не из чего.
 BEGIN;
 CREATE TEMP TABLE repair ON COMMIT DROP AS
-SELECT gen_random_uuid() AS id, o.id AS order_id, o.event_id, o.user_id, (o.amount * 100)::bigint AS amount_minor,
+SELECT gen_random_uuid() AS id, o.id AS order_id, o.event_id, o.user_id, o.amount_minor,
        coalesce(array_agg(h.seat_id ORDER BY h.seat_id) FILTER (WHERE h.seat_id IS NOT NULL), '{}') AS seat_ids
 FROM orders o
 LEFT JOIN order_items oi ON oi.order_id = o.id
