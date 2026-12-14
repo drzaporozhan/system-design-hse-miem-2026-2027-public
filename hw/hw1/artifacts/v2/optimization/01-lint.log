@@ -1,0 +1,14 @@
+make -C soldout lint-all
+make[1]: Entering directory '/home/user/projects/system-design-hse-miem-2026-2027-public/soldout'
+go vet ./...
+/tmp/soldout-hw1-go.muye46/bin/go-arch-lint check --output-color=false
+module: github.com/nikolaysavelev/soldout
+linters:
+   On | Base: component imports # always on
+   On | Advanced: vendor imports # switch 'allow.depOnAnyVendor = false' (or delete) to on
+  Off | Advanced: method calls and dependency injections # switch 'allow.deepScan = true' (or delete) to on
+
+OK - No warnings found
+lint-migrations: ok
+lint-semgrep: ok (2 файлов)
+make[1]: Leaving directory '/home/user/projects/system-design-hse-miem-2026-2027-public/soldout'

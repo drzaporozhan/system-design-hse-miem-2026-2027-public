@@ -5,11 +5,11 @@ set -euo pipefail
 export LC_ALL=C   # printf %f и python: десятичная точка при любой локали терминала
 BASE=${BASE_URL:-http://localhost:8080}
 EVENT_NO=${EVENT_NO:-2}
-EVENT=10000000-0000-4000-8000-$(printf '%012x' "$EVENT_NO")
+EVENT=${EVENT_ID:-10000000-0000-4000-8000-$(printf '%012x' "$EVENT_NO")}
 # мест на мероприятие: из сводки карты зала (по 1000 в секторе), чтобы одинаково работать на полном стенде и в lite
 SEATS=$(curl -s "$BASE/v1/events/$EVENT/seatmap" | python3 -c 'import json,sys; print(sum(s["total"] for s in json.load(sys.stdin)["sectors"]))' 2>/dev/null || true)
 SEATS=${SEATS:-${SEED_SEATS_PER_EVENT:-40000}}
-SEAT=$(( (EVENT_NO - 1) * SEATS + ${SEAT:-777} ))
+SEAT=${SEAT_ID:-$(( (EVENT_NO - 1) * SEATS + ${SEAT:-777} ))}
 USER_ID=$(python3 -c 'import uuid; print(uuid.uuid4())')
 TMP=$(mktemp); trap 'rm -f "$TMP"' EXIT
 json() { python3 -c "import json,sys; print(json.load(open('$TMP'))$1)"; }
@@ -33,9 +33,12 @@ for try in $(seq 1 50); do
   SEAT=$((SEAT + 1))
 done
 HOLD=$(json "['id']")
+PRICE=$(json ".get('price_minor', '')")
+[ -z "$PRICE" ] || echo "hold_price_minor=$PRICE"
 
 call order POST /v1/orders "{\"hold_ids\":[\"$HOLD\"],\"user_id\":\"$USER_ID\"}" "Idempotency-Key: $(python3 -c 'import uuid; print(uuid.uuid4())')"
 ORDER=$(json "['id']")
+[ -z "$PRICE" ] || echo "order_amount_minor=$(json "['amount_minor']")"
 
 call pay POST "/v1/orders/$ORDER/pay" "" "Idempotency-Key: pay-$ORDER"
 echo "pay:    $(python3 -c "import json; d=json.load(open('$TMP')); print(d.get('status') or d)")"

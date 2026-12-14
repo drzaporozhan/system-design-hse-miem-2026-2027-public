@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 849123323b1957fba435868aafd65c6f9b0f5e51
+Type: cpu
+Time: 2026-12-06 18:36:55 MSK
+Duration: 30s, Total samples = 1.23s ( 4.10%)
+Showing nodes accounting for 0.95s, 77.24% of 1.23s total
+Showing top 30 nodes out of 356
+      flat  flat%   sum%        cum   cum%
+     0.38s 30.89% 30.89%      0.38s 30.89%  internal/runtime/syscall/linux.Syscall6
+     0.19s 15.45% 46.34%      0.19s 15.45%  runtime.futex
+     0.05s  4.07% 50.41%      0.05s  4.07%  runtime.write1
+     0.02s  1.63% 52.03%      0.02s  1.63%  github.com/jackc/pgx/v5/pgtype.Int8Codec.PlanScan
+     0.02s  1.63% 53.66%      0.02s  1.63%  github.com/nikolaysavelev/soldout/internal/platform/db.(*queryTracer).TraceQueryEnd
+     0.02s  1.63% 55.28%      0.02s  1.63%  regexp.(*Regexp).tryBacktrack
+     0.02s  1.63% 56.91%      0.02s  1.63%  runtime.(*timers).cleanHead
+     0.02s  1.63% 58.54%      0.03s  2.44%  runtime.newobject
+     0.02s  1.63% 60.16%      0.18s 14.63%  runtime.schedule
+     0.01s  0.81% 60.98%      0.01s  0.81%  context.(*cancelCtx).propagateCancel
+     0.01s  0.81% 61.79%      0.01s  0.81%  context.AfterFunc.func1
+     0.01s  0.81% 62.60%      0.01s  0.81%  encoding/hex.Encode
+     0.01s  0.81% 63.41%      0.01s  0.81%  encoding/json/v2.makeString
+     0.01s  0.81% 64.23%      0.01s  0.81%  fmt.(*fmt).fmtS
+     0.01s  0.81% 65.04%      0.01s  0.81%  fmt.newPrinter
+     0.01s  0.81% 65.85%      0.09s  7.32%  github.com/jackc/pgx/v5.(*Conn).BeginTx
+     0.01s  0.81% 66.67%      0.21s 17.07%  github.com/jackc/pgx/v5.(*Conn).Query
+     0.01s  0.81% 67.48%      0.06s  4.88%  github.com/jackc/pgx/v5.(*ExtendedQueryBuilder).Build
+     0.01s  0.81% 68.29%      0.13s 10.57%  github.com/jackc/pgx/v5/pgconn.(*PgConn).receiveMessage
+     0.01s  0.81% 69.11%      0.12s  9.76%  github.com/jackc/pgx/v5/pgconn.(*ResultReader).readUntilRowDescription
+     0.01s  0.81% 69.92%      0.13s 10.57%  github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next
+     0.01s  0.81% 70.73%      0.05s  4.07%  github.com/jackc/pgx/v5/pgtype.(*Map).Encode
+     0.01s  0.81% 71.54%      0.04s  3.25%  github.com/jackc/pgx/v5/pgtype.(*encodePlanDriverValuer).Encode
+     0.01s  0.81% 72.36%      0.01s  0.81%  github.com/jackc/puddle/v2/internal/genstack.(*GenStack[go.shape.*uint8]).Push
+     0.01s  0.81% 73.17%      0.04s  3.25%  github.com/nikolaysavelev/soldout/internal/booking/adapters/pg.(*queries).GetOrder
+     0.01s  0.81% 73.98%      0.01s  0.81%  github.com/prometheus/client_golang/prometheus.(*counter).Inc
+     0.01s  0.81% 74.80%      0.01s  0.81%  go.opentelemetry.io/otel.GetTracerProvider
+     0.01s  0.81% 75.61%      0.01s  0.81%  go.opentelemetry.io/otel/sdk/trace.(*TracerProvider).getSpanProcessors
+     0.01s  0.81% 76.42%      0.01s  0.81%  log/slog.needsQuoting
+     0.01s  0.81% 77.24%      0.01s  0.81%  net/http.(*conn).setState

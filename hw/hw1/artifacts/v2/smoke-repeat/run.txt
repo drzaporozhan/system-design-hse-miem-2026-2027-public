@@ -1,0 +1,21 @@
+mode=smoke
+project=soldout-v2-smoke-1796568657-25734
+revision=69c2547b4aab660d911d7b32fadac2ddeb5be81f
+started_utc=2026-12-06T14:50:57Z
+seed_seats_per_event=4000
+psp_delay_ms=300
+psp_fail_rate=0
+eventbus_buffer=40000
+v2_rate=5
+v2_seconds=10
+v2_require_step=0
+storm_duration=2m
+storm_vus=1000
+command=soldout/tools/demo/v2-bench.sh smoke hw/hw1/artifacts/v2/smoke-repeat 
+c5902356f57448f9184d5ac707634a195d18491193522e448d1e0f38a54905fc  k6/v2.js
+901688e04b99201ff826609c1395a76f95f0bfe8c814d21ee30307dbbb5dfb12  tools/demo/v2-bench.sh
+bef76c67250f188838b99d9b757b2ef78e9e8785fd69178f21eb51d111ac27ef  tools/demo/v2-event.sql
+Docker Compose version v5.8.1
+docker_cpus=16 docker_mem_bytes=7950168064 arch=x86_64
+Linux 6.18.58.1-microsoft-standard-WSL2
+exit=0

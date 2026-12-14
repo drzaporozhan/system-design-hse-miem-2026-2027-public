@@ -1,0 +1,106 @@
+BEGIN
+Блокировка секторов после первого исправления
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ LockRows  (cost=9.39..9.43 rows=1 width=28) (actual time=1.086..1.088 rows=1 loops=1)
+   Buffers: shared hit=1 read=4 dirtied=1
+   ->  Merge Semi Join  (cost=9.39..9.42 rows=1 width=28) (actual time=1.065..1.066 rows=1 loops=1)
+         Merge Cond: (sector_pricing.sector_id = holds.sector_id)
+         Buffers: shared read=4
+         ->  Sort  (cost=1.09..1.10 rows=4 width=22) (actual time=0.234..0.235 rows=3 loops=1)
+               Sort Key: sector_pricing.sector_id
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared read=1
+               ->  Seq Scan on sector_pricing  (cost=0.00..1.05 rows=4 width=22) (actual time=0.165..0.166 rows=4 loops=1)
+                     Filter: (event_id = '10000000-0000-4000-8000-000000000004'::uuid)
+                     Buffers: shared read=1
+         ->  Sort  (cost=8.30..8.31 rows=1 width=22) (actual time=0.828..0.828 rows=1 loops=1)
+               Sort Key: holds.sector_id
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared read=3
+               ->  Index Scan using holds_pkey on holds  (cost=0.28..8.29 rows=1 width=22) (actual time=0.808..0.809 rows=1 loops=1)
+                     Index Cond: (id = ANY ('{41a43536-2762-425d-88c4-bf73a4d1e3e4}'::uuid[]))
+                     Buffers: shared read=3
+ Planning:
+   Buffers: shared hit=131 read=12
+ Planning Time: 1.209 ms
+ Execution Time: 1.184 ms
+(23 rows)
+
+Обновление счётчиков после первого исправления
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Update on sector_pricing p  (cost=8.34..9.42 rows=0 width=0) (actual time=0.389..0.391 rows=0 loops=1)
+   Buffers: shared hit=14 read=2
+   ->  Hash Join  (cost=8.34..9.42 rows=1 width=62) (actual time=0.068..0.071 rows=1 loops=1)
+         Hash Cond: (p.sector_id = s.sector_id)
+         Buffers: shared hit=4
+         ->  Seq Scan on sector_pricing p  (cost=0.00..1.05 rows=4 width=30) (actual time=0.006..0.007 rows=4 loops=1)
+               Filter: (event_id = '10000000-0000-4000-8000-000000000004'::uuid)
+               Buffers: shared hit=1
+         ->  Hash  (cost=8.33..8.33 rows=1 width=72) (actual time=0.051..0.052 rows=1 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=3
+               ->  Subquery Scan on s  (cost=8.30..8.33 rows=1 width=72) (actual time=0.045..0.046 rows=1 loops=1)
+                     Buffers: shared hit=3
+                     ->  GroupAggregate  (cost=8.30..8.32 rows=1 width=24) (actual time=0.035..0.035 rows=1 loops=1)
+                           Group Key: holds.sector_id
+                           Buffers: shared hit=3
+                           ->  Sort  (cost=8.30..8.31 rows=1 width=16) (actual time=0.032..0.033 rows=1 loops=1)
+                                 Sort Key: holds.sector_id
+                                 Sort Method: quicksort  Memory: 25kB
+                                 Buffers: shared hit=3
+                                 ->  Index Scan using holds_pkey on holds  (cost=0.28..8.29 rows=1 width=16) (actual time=0.012..0.013 rows=1 loops=1)
+                                       Index Cond: (id = ANY ('{41a43536-2762-425d-88c4-bf73a4d1e3e4}'::uuid[]))
+                                       Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=4 read=2
+ Planning Time: 0.406 ms
+ Execution Time: 0.896 ms
+(27 rows)
+
+ROLLBACK
+BEGIN
+Единое обновление со строгим порядком блокировок
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Update on sector_pricing p  (cost=9.47..10.55 rows=0 width=0) (actual time=0.081..0.083 rows=0 loops=1)
+   Buffers: shared hit=9
+   CTE locked
+     ->  LockRows  (cost=8.30..9.44 rows=1 width=78) (actual time=0.038..0.039 rows=1 loops=1)
+           Buffers: shared hit=5
+           ->  Nested Loop  (cost=8.30..9.43 rows=1 width=78) (actual time=0.034..0.035 rows=1 loops=1)
+                 Join Filter: (p_1.sector_id = s.sector_id)
+                 Rows Removed by Join Filter: 3
+                 Buffers: shared hit=4
+                 ->  Subquery Scan on s  (cost=8.30..8.33 rows=1 width=72) (actual time=0.031..0.032 rows=1 loops=1)
+                       Buffers: shared hit=3
+                       ->  GroupAggregate  (cost=8.30..8.32 rows=1 width=24) (actual time=0.029..0.030 rows=1 loops=1)
+                             Group Key: holds.sector_id
+                             Buffers: shared hit=3
+                             ->  Sort  (cost=8.30..8.31 rows=1 width=16) (actual time=0.028..0.028 rows=1 loops=1)
+                                   Sort Key: holds.sector_id
+                                   Sort Method: quicksort  Memory: 25kB
+                                   Buffers: shared hit=3
+                                   ->  Index Scan using holds_pkey on holds  (cost=0.28..8.29 rows=1 width=16) (actual time=0.017..0.018 rows=1 loops=1)
+                                         Index Cond: (id = ANY ('{41a43536-2762-425d-88c4-bf73a4d1e3e4}'::uuid[]))
+                                         Buffers: shared hit=3
+                 ->  Seq Scan on sector_pricing p_1  (cost=0.00..1.05 rows=4 width=22) (actual time=0.002..0.002 rows=4 loops=1)
+                       Filter: (event_id = '10000000-0000-4000-8000-000000000004'::uuid)
+                       Buffers: shared hit=1
+   ->  Hash Join  (cost=0.03..1.11 rows=1 width=62) (actual time=0.063..0.063 rows=1 loops=1)
+         Hash Cond: (p.sector_id = locked.sector_id)
+         Buffers: shared hit=6
+         ->  Seq Scan on sector_pricing p  (cost=0.00..1.05 rows=4 width=30) (actual time=0.005..0.006 rows=4 loops=1)
+               Filter: (event_id = '10000000-0000-4000-8000-000000000004'::uuid)
+               Buffers: shared hit=1
+         ->  Hash  (cost=0.02..0.02 rows=1 width=72) (actual time=0.049..0.049 rows=1 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=5
+               ->  CTE Scan on locked  (cost=0.00..0.02 rows=1 width=72) (actual time=0.040..0.041 rows=1 loops=1)
+                     Buffers: shared hit=5
+ Planning Time: 0.119 ms
+ Execution Time: 0.167 ms
+(37 rows)
+
+ROLLBACK

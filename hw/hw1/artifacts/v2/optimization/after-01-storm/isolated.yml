@@ -1,0 +1,23 @@
+services:
+  postgres:
+    ports: !reset []
+  valkey:
+    ports: !reset []
+  pgbouncer:
+    ports: !reset []
+    volumes:
+      - '/home/user/projects/system-design-hse-miem-2026-2027-public/hw/hw1/artifacts/v2/optimization/after-01-storm/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini:ro'
+  mailgw:
+    ports: !reset []
+  notifier:
+    ports: !reset []
+  otel-collector:
+    ports: !reset []
+  soldout:
+    ports: !override ['127.0.0.1::8080']
+  tempo:
+    ports: !override ['127.0.0.1::3200']
+  k6:
+    user: '1000:1000'
+    volumes:
+      - '/home/user/projects/system-design-hse-miem-2026-2027-public/hw/hw1/artifacts/v2/optimization/after-01-storm:/results'

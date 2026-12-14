@@ -1,0 +1,2 @@
+eventbus_queue_depth=0 outbox_rows=10
+eventbus_queue_depth=0 outbox_rows=0

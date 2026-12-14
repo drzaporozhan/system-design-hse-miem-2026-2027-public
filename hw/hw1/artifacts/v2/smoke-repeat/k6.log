@@ -1,0 +1,135 @@
+ Container soldout-v2-smoke-1796568657-25734-k6-run-f05f41b41c5d Creating 
+ Container soldout-v2-smoke-1796568657-25734-k6-run-f05f41b41c5d Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/v2.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 32 max VUs, 20s max duration (incl. graceful stop):
+              * v2: 5.00 iterations/s for 10s (maxVUs: 16-32, gracefulStop: 10s)
+
+
+running (01.0s), 01/16 VUs, 4 complete and 0 interrupted iterations
+v2     [  10% ] 01/16 VUs  01.0s/10s  5.00 iters/s
+
+running (02.0s), 01/16 VUs, 9 complete and 0 interrupted iterations
+v2     [  20% ] 01/16 VUs  02.0s/10s  5.00 iters/s
+
+running (03.0s), 01/16 VUs, 14 complete and 0 interrupted iterations
+v2     [  30% ] 01/16 VUs  03.0s/10s  5.00 iters/s
+
+running (04.0s), 01/16 VUs, 19 complete and 0 interrupted iterations
+v2     [  40% ] 01/16 VUs  04.0s/10s  5.00 iters/s
+
+running (05.0s), 01/16 VUs, 24 complete and 0 interrupted iterations
+v2     [  50% ] 01/16 VUs  05.0s/10s  5.00 iters/s
+
+running (06.0s), 01/16 VUs, 29 complete and 0 interrupted iterations
+v2     [  60% ] 01/16 VUs  06.0s/10s  5.00 iters/s
+
+running (07.0s), 01/16 VUs, 34 complete and 0 interrupted iterations
+v2     [  70% ] 01/16 VUs  07.0s/10s  5.00 iters/s
+
+running (08.0s), 01/16 VUs, 39 complete and 0 interrupted iterations
+v2     [  80% ] 01/16 VUs  08.0s/10s  5.00 iters/s
+
+running (08.4s), 01/16 VUs, 44 complete and 0 interrupted iterations
+v2     [  90% ] 01/16 VUs  09.0s/10s  5.00 iters/s
+
+running (09.4s), 01/16 VUs, 49 complete and 0 interrupted iterations
+v2     [ 100% ] 01/16 VUs  10.0s/10s  5.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    v2_http_5xx
+    ✓ 'rate==0' rate=0.00%
+
+    v2_paid
+    ✓ 'count>0' count=50
+
+    v2_requests{step:hold}
+    ✓ 'count>0' count=50
+
+    v2_requests{step:join}
+    ✓ 'count>0' count=50
+
+    v2_requests{step:order}
+    ✓ 'count>0' count=50
+
+    v2_requests{step:pay}
+    ✓ 'count>0' count=50
+
+    v2_started
+    ✓ 'count==50' count=50
+
+    v2_step_ms{step:hold}
+    ✓ 'p(95)<=150' p(95)=7.31ms
+    ✓ 'p(99)<=300' p(99)=13.29ms
+
+    v2_step_ms{step:join}
+    ✓ 'p(99)>=0' p(99)=4.37ms
+
+    v2_step_ms{step:order}
+    ✓ 'p(95)<=150' p(95)=5.63ms
+    ✓ 'p(99)<=300' p(99)=10.21ms
+
+    v2_step_ms{step:pay}
+    ✓ 'p(95)<=600' p(95)=314.61ms
+    ✓ 'p(99)<=1000' p(99)=318.17ms
+
+    v2_unexpected
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    v2_hold_conflicts..............: 0.00% 0 out of 50
+    v2_http_5xx....................: 0.00% 0 out of 200
+    v2_paid........................: 50    5.219365/s
+    v2_paid_first_step.............: 0     0/s
+    v2_requests....................: 200   20.877462/s
+      { step:hold }................: 50    5.219365/s
+      { step:join }................: 50    5.219365/s
+      { step:order }...............: 50    5.219365/s
+      { step:pay }.................: 50    5.219365/s
+    v2_started.....................: 50    5.219365/s
+    v2_step_ms.....................: avg=77.75ms  p(50)=3.89ms   p(95)=313.06ms p(99)=314.78ms max=319.92ms
+      { step:hold }................: avg=4.71ms   p(50)=4.16ms   p(95)=7.31ms   p(99)=13.29ms  max=15.71ms 
+      { step:join }................: avg=2.63ms   p(50)=2.47ms   p(95)=3.27ms   p(99)=4.37ms   max=5.34ms  
+      { step:order }...............: avg=4.08ms   p(50)=3.63ms   p(95)=5.63ms   p(99)=10.21ms  max=10.82ms 
+      { step:pay }.................: avg=299.59ms p(50)=311.69ms p(95)=314.61ms p(99)=318.17ms max=319.92ms
+    v2_unexpected..................: 0.00% 0 out of 200
+
+    HTTP
+    http_req_duration..............: avg=77.75ms  p(50)=3.89ms   p(95)=313.06ms p(99)=314.78ms max=319.92ms
+      { expected_response:true }...: avg=77.75ms  p(50)=3.89ms   p(95)=313.06ms p(99)=314.78ms max=319.92ms
+    http_req_failed................: 0.00% 0 out of 200
+    http_reqs......................: 200   20.877462/s
+
+    EXECUTION
+    dropped_iterations.............: 0     0/s
+    iteration_duration.............: avg=324.93ms p(50)=323.61ms p(95)=333.16ms p(99)=346.53ms max=357.86ms
+    iterations.....................: 50    5.219365/s
+    vus............................: 1     min=1        max=1 
+    vus_max........................: 16    min=16       max=16
+
+    NETWORK
+    data_received..................: 88 kB 9.2 kB/s
+    data_sent......................: 56 kB 5.8 kB/s
+
+
+
+
+running (09.6s), 00/16 VUs, 50 complete and 0 interrupted iterations
+v2   ✓ [ 100% ] 00/16 VUs  10s  5.00 iters/s

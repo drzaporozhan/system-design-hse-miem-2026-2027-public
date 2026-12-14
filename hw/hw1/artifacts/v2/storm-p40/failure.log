@@ -1,0 +1,508 @@
+postgres-1  | 2026-12-06 15:05:21.672 UTC [153] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.672 UTC [153] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 2905) already exists.
+postgres-1  | 2026-12-06 15:05:21.672 UTC [153] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.674 UTC [157] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.674 UTC [157] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 2291) already exists.
+postgres-1  | 2026-12-06 15:05:21.674 UTC [157] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.674 UTC [170] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.674 UTC [170] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 608) already exists.
+postgres-1  | 2026-12-06 15:05:21.674 UTC [170] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.674 UTC [164] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.674 UTC [164] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1003) already exists.
+postgres-1  | 2026-12-06 15:05:21.674 UTC [164] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.675 UTC [89] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.675 UTC [89] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1359) already exists.
+postgres-1  | 2026-12-06 15:05:21.675 UTC [89] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.678 UTC [147] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.678 UTC [147] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1843) already exists.
+postgres-1  | 2026-12-06 15:05:21.678 UTC [147] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.737 UTC [176] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.737 UTC [176] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 3070) already exists.
+postgres-1  | 2026-12-06 15:05:21.737 UTC [176] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.738 UTC [174] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.738 UTC [174] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 2328) already exists.
+postgres-1  | 2026-12-06 15:05:21.738 UTC [174] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.738 UTC [151] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.738 UTC [151] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 3033) already exists.
+postgres-1  | 2026-12-06 15:05:21.738 UTC [151] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.741 UTC [89] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.741 UTC [89] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 189) already exists.
+postgres-1  | 2026-12-06 15:05:21.741 UTC [89] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.741 UTC [147] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.741 UTC [147] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 39) already exists.
+postgres-1  | 2026-12-06 15:05:21.741 UTC [147] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.741 UTC [100] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.741 UTC [100] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 3730) already exists.
+postgres-1  | 2026-12-06 15:05:21.741 UTC [100] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.742 UTC [154] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.742 UTC [154] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 2209) already exists.
+postgres-1  | 2026-12-06 15:05:21.742 UTC [154] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.742 UTC [148] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.742 UTC [148] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 3603) already exists.
+postgres-1  | 2026-12-06 15:05:21.742 UTC [148] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.743 UTC [164] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.743 UTC [164] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 687) already exists.
+postgres-1  | 2026-12-06 15:05:21.743 UTC [164] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.743 UTC [160] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.743 UTC [160] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 2451) already exists.
+postgres-1  | 2026-12-06 15:05:21.743 UTC [160] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.743 UTC [166] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.743 UTC [166] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1559) already exists.
+postgres-1  | 2026-12-06 15:05:21.743 UTC [166] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.744 UTC [179] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.744 UTC [179] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 2474) already exists.
+postgres-1  | 2026-12-06 15:05:21.744 UTC [179] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.744 UTC [155] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.744 UTC [155] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1544) already exists.
+postgres-1  | 2026-12-06 15:05:21.744 UTC [155] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.744 UTC [157] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.744 UTC [157] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1228) already exists.
+postgres-1  | 2026-12-06 15:05:21.744 UTC [157] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.745 UTC [162] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.745 UTC [162] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1912) already exists.
+postgres-1  | 2026-12-06 15:05:21.745 UTC [162] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.746 UTC [146] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.746 UTC [146] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1674) already exists.
+postgres-1  | 2026-12-06 15:05:21.746 UTC [146] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.755 UTC [179] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.755 UTC [179] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 2101) already exists.
+postgres-1  | 2026-12-06 15:05:21.755 UTC [179] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.755 UTC [164] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.755 UTC [164] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 648) already exists.
+postgres-1  | 2026-12-06 15:05:21.755 UTC [164] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.755 UTC [146] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.755 UTC [146] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 339) already exists.
+postgres-1  | 2026-12-06 15:05:21.755 UTC [146] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.756 UTC [148] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.756 UTC [148] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1167) already exists.
+postgres-1  | 2026-12-06 15:05:21.756 UTC [148] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.756 UTC [155] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.756 UTC [155] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 753) already exists.
+postgres-1  | 2026-12-06 15:05:21.756 UTC [155] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.756 UTC [173] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.756 UTC [173] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1814) already exists.
+postgres-1  | 2026-12-06 15:05:21.756 UTC [173] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.757 UTC [166] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.757 UTC [166] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 2416) already exists.
+postgres-1  | 2026-12-06 15:05:21.757 UTC [166] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.757 UTC [100] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.757 UTC [100] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 393) already exists.
+postgres-1  | 2026-12-06 15:05:21.757 UTC [100] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.758 UTC [89] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.758 UTC [89] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 3421) already exists.
+postgres-1  | 2026-12-06 15:05:21.758 UTC [89] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.767 UTC [148] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.767 UTC [148] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 690) already exists.
+postgres-1  | 2026-12-06 15:05:21.767 UTC [148] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.767 UTC [89] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.767 UTC [89] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1138) already exists.
+postgres-1  | 2026-12-06 15:05:21.767 UTC [89] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.767 UTC [160] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.767 UTC [160] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1253) already exists.
+postgres-1  | 2026-12-06 15:05:21.767 UTC [160] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.767 UTC [179] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.767 UTC [179] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 3050) already exists.
+postgres-1  | 2026-12-06 15:05:21.767 UTC [179] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.768 UTC [164] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.768 UTC [164] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 894) already exists.
+postgres-1  | 2026-12-06 15:05:21.768 UTC [164] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.769 UTC [169] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.769 UTC [169] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 293) already exists.
+postgres-1  | 2026-12-06 15:05:21.769 UTC [169] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.769 UTC [100] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.769 UTC [100] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 802) already exists.
+postgres-1  | 2026-12-06 15:05:21.769 UTC [100] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.770 UTC [155] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.770 UTC [155] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 3040) already exists.
+postgres-1  | 2026-12-06 15:05:21.770 UTC [155] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.777 UTC [173] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.777 UTC [173] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 50) already exists.
+postgres-1  | 2026-12-06 15:05:21.777 UTC [173] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.777 UTC [164] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.777 UTC [164] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 2124) already exists.
+postgres-1  | 2026-12-06 15:05:21.777 UTC [164] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.778 UTC [169] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.778 UTC [169] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1269) already exists.
+postgres-1  | 2026-12-06 15:05:21.778 UTC [169] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.778 UTC [100] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.778 UTC [100] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 2228) already exists.
+postgres-1  | 2026-12-06 15:05:21.778 UTC [100] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.778 UTC [146] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.778 UTC [146] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 1541) already exists.
+postgres-1  | 2026-12-06 15:05:21.778 UTC [146] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.779 UTC [148] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.779 UTC [148] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 3069) already exists.
+postgres-1  | 2026-12-06 15:05:21.779 UTC [148] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.785 UTC [146] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.785 UTC [146] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 2588) already exists.
+postgres-1  | 2026-12-06 15:05:21.785 UTC [146] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.837 UTC [160] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.837 UTC [160] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 356) already exists.
+postgres-1  | 2026-12-06 15:05:21.837 UTC [160] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.837 UTC [157] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.837 UTC [157] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 3473) already exists.
+postgres-1  | 2026-12-06 15:05:21.837 UTC [157] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.840 UTC [179] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.840 UTC [179] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 3708) already exists.
+postgres-1  | 2026-12-06 15:05:21.840 UTC [179] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+postgres-1  | 2026-12-06 15:05:21.841 UTC [157] ERROR:  duplicate key value violates unique constraint "uniq_active_hold"
+postgres-1  | 2026-12-06 15:05:21.841 UTC [157] DETAIL:  Key (event_id, seat_id)=(10000000-0000-4000-8000-000000000001, 830) already exists.
+postgres-1  | 2026-12-06 15:05:21.841 UTC [157] STATEMENT:  /* booking.insert_hold */
+postgres-1  | 			INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor)
+postgres-1  | 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+soldout-1   | time=2026-12-06T15:05:21.530Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150517 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=57.113 trace_id=8ab4cc0f105a41cd5df9a8fff753176d span_id=23f68fb6b385fb03
+soldout-1   | time=2026-12-06T15:05:21.530Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150507 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=60.84 trace_id=721db0f8159648f931ab13822061c7a4 span_id=36c4f56e9bb5f8f2
+soldout-1   | time=2026-12-06T15:05:21.531Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150457 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=93.362 trace_id=b9d9841aa3e0189cf186e404d85a1e8b span_id=a2b41fbc7f3ce674
+soldout-1   | time=2026-12-06T15:05:21.533Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150462 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=92.351 trace_id=a47fb72ae45337e512da398fd2655773 span_id=03e3f81a0be158e3
+soldout-1   | time=2026-12-06T15:05:21.533Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150518 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=59.202 trace_id=4e2101a17be3204ee0755ce9260353e0 span_id=0634794580c703a1
+soldout-1   | time=2026-12-06T15:05:21.534Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150461 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=95.213 trace_id=add46eeb7931c7e8f9dc9791cca6960c span_id=e3cdaf383ca97e02
+soldout-1   | time=2026-12-06T15:05:21.534Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150464 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=91.18 trace_id=babbdd88f2c8bf8becb34b84a1808274 span_id=ac66248039e02d32
+soldout-1   | time=2026-12-06T15:05:21.535Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150529 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=7.189 trace_id=237275b1616dfd0015dfbf7332605d26 span_id=96bf015513bb7ea5
+soldout-1   | time=2026-12-06T15:05:21.536Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150531 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=7.454 trace_id=7f270076799891680e5180c27646c712 span_id=8a38df5295a5e99a
+soldout-1   | time=2026-12-06T15:05:21.536Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150465 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=93.587 trace_id=a36270efe86a29d8f0193a91e62a5d62 span_id=33364eba3bc45db6
+soldout-1   | time=2026-12-06T15:05:21.538Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150537 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=6.03 trace_id=467a189584fd101ed1c21884eb745ce2 span_id=f7e2eff70999f3f2
+soldout-1   | time=2026-12-06T15:05:21.540Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150467 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=96.391 trace_id=5ad1e864b5f9764d9ce9bfdfad40adf8 span_id=39dbc08d3ec41ca7
+soldout-1   | time=2026-12-06T15:05:21.540Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150470 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=93.751 trace_id=de90d7d95f51fed2577f842397358879 span_id=f960d0f70d0a5253
+soldout-1   | time=2026-12-06T15:05:21.541Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150539 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=6.693 trace_id=34532983b6b2cf027458fabe67e5a17c span_id=6e0cd6d38ba72a12
+soldout-1   | time=2026-12-06T15:05:21.541Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150469 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=95.061 trace_id=ffa99d2504e5fb3f4bf25f3853df05d3 span_id=189a576a65ce5d7b
+soldout-1   | time=2026-12-06T15:05:21.542Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150542 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.129 trace_id=101c868c69096712275058306f32f607 span_id=828c2e41783eb6c7
+soldout-1   | time=2026-12-06T15:05:21.544Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150474 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=91.899 trace_id=ef56125f88347f81c8ebeb17e7f873e1 span_id=55402b1ee60b0b0f
+soldout-1   | time=2026-12-06T15:05:21.545Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150478 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=86.471 trace_id=df4704c01e9fe35e5a55ea2c5471809e span_id=c32eec4168e1cd95
+soldout-1   | time=2026-12-06T15:05:21.545Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150481 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=85.738 trace_id=f05220bf0975d5f32aeb2d1366700eba span_id=3e4c881f4ac439b3
+soldout-1   | time=2026-12-06T15:05:21.545Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150550 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003e9/seatmap status=200 bytes=44422 duration_ms=0.362 trace_id=d91112eae92750c3300a3b087291c4e9 span_id=768b74645473e41a
+soldout-1   | time=2026-12-06T15:05:21.546Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150551 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ec/seatmap status=200 bytes=46056 duration_ms=0.218 trace_id=947a4132deb244c5d803febed6fe2568 span_id=2d16200f11781b51
+soldout-1   | time=2026-12-06T15:05:21.546Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150486 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=84.124 trace_id=5e4afd4b4a59d8fff88f244b3f025576 span_id=0456efa9ac39ed17
+soldout-1   | time=2026-12-06T15:05:21.548Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150480 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=89.096 trace_id=0f89ddd084cd30096482fab241cef637 span_id=0b05c0ae4986f730
+soldout-1   | time=2026-12-06T15:05:21.548Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150488 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=84.495 trace_id=d2ab96a19baf4ba5370a973f6dbe422a span_id=0c1182808ff242b4
+soldout-1   | time=2026-12-06T15:05:21.549Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150544 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=8.675 trace_id=a4171eba9e2759e9b7fc44c4742c8c7c span_id=c77aa20501ee4a97
+soldout-1   | time=2026-12-06T15:05:21.550Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150545 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=8.998 trace_id=9d2880a5e9ddee1a3cfe13480c67e288 span_id=ccfcf756b77f75ab
+soldout-1   | time=2026-12-06T15:05:21.550Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150547 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=8.236 trace_id=c0fed7f8cbddeecdd85ee121d879680f span_id=2cecf8c0294e47fb
+soldout-1   | time=2026-12-06T15:05:21.552Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150511 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=81.285 trace_id=68799db54bd041ebbe9def75f257d2a8 span_id=4148485dc04b7eec
+soldout-1   | time=2026-12-06T15:05:21.552Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150553 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.558 trace_id=5dc9eea9ccc3f2a0ffb6160d0440f95f span_id=37c6503a910d54ff
+soldout-1   | time=2026-12-06T15:05:21.553Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150549 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=8.087 trace_id=a8a2b95a140487f2d2547126c2d619be span_id=c59fd7640c306ad8
+soldout-1   | time=2026-12-06T15:05:21.553Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150495 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=86.237 trace_id=4effa6c6ecdf4b43cfaae72f2886f344 span_id=1eba4190554f040a
+soldout-1   | time=2026-12-06T15:05:21.553Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150501 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=84.513 trace_id=7760cac85454b1bd51af8668c4a5f43f span_id=85ba0d2d45f5b166
+soldout-1   | time=2026-12-06T15:05:21.553Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150516 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=80.283 trace_id=cfd50f9d32c5db11882e59652fd3052b span_id=c0481688c23ef375
+soldout-1   | time=2026-12-06T15:05:21.554Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150514 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=81.557 trace_id=f59e35d8681164353179eacbcbdf67f8 span_id=94484b7ff7178d70
+soldout-1   | time=2026-12-06T15:05:21.554Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150562 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ea/seatmap status=200 bytes=45529 duration_ms=0.479 trace_id=be6d4d931ca386f0cfa20d95458a1e7d span_id=13569a02262cfd89
+soldout-1   | time=2026-12-06T15:05:21.554Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150510 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=84.02 trace_id=d462b3d1fc589ed13bcad72a511fdf74 span_id=00a98d29e5d17b79
+soldout-1   | time=2026-12-06T15:05:21.555Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150519 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=81.918 trace_id=3179445effdcff16916bf6ca3149f500 span_id=47ce79fb477b1096
+soldout-1   | time=2026-12-06T15:05:21.555Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150552 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=8.96 trace_id=d8d7d19e31dffcdf8dd049f117e4a68b span_id=3a802d179530dd75
+soldout-1   | time=2026-12-06T15:05:21.556Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150525 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=28.596 trace_id=61fec68145eca6df1869f5212bb9fe88 span_id=8f09c75dacda8ec9
+soldout-1   | time=2026-12-06T15:05:21.556Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150520 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=82.409 trace_id=ed067f68c5ab77732170b5e9d9acce41 span_id=714f6f3637a85536
+soldout-1   | time=2026-12-06T15:05:21.556Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150521 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=82.045 trace_id=89dc2aaa9735f436372c7fe9c4f4d36a span_id=ab17d43e43a5050c
+soldout-1   | time=2026-12-06T15:05:21.557Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150524 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=29.651 trace_id=aed265528bf6d6928ad513ae1a78678c span_id=057be1a6fe405380
+soldout-1   | time=2026-12-06T15:05:21.557Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150526 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=30.038 trace_id=b51e76c02847c61619de467fcf1afa93 span_id=1aabc033f70d13fa
+soldout-1   | time=2026-12-06T15:05:21.557Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150554 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=8.838 trace_id=79905c78bd808f56a38aa28bb2822168 span_id=46654c9c6204775c
+soldout-1   | time=2026-12-06T15:05:21.557Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150569 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003e9/seatmap status=200 bytes=44422 duration_ms=0.428 trace_id=338832ccac1741c30ff0761a6d18a1e5 span_id=280033eb749a7688
+soldout-1   | time=2026-12-06T15:05:21.558Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150530 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=30.111 trace_id=f973374ffb95f7b84662e4be431c7696 span_id=2bbc583bd57caf7b
+soldout-1   | time=2026-12-06T15:05:21.558Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150527 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=31.273 trace_id=b98ca9ced5d05c55abb7f3ada5a98597 span_id=1d927c24349c07e3
+soldout-1   | time=2026-12-06T15:05:21.559Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150558 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=6.336 trace_id=00d3f1d0760296bd9a80aa8bb5817067 span_id=eaaf424b43f38dde
+soldout-1   | time=2026-12-06T15:05:21.559Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150536 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=28.121 trace_id=9748a30cafc6eac5747eb18f9a4f0224 span_id=77ab26bdf58ecdde
+soldout-1   | time=2026-12-06T15:05:21.560Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150564 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.156 trace_id=6ff153bc4bbcd4063df393a0df86c967 span_id=e87f33121677e0b6
+soldout-1   | time=2026-12-06T15:05:21.560Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150522 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=33.046 trace_id=1b5145b6ee90056098e821bda24c3a9a span_id=e6d45cd316fe91d9
+soldout-1   | time=2026-12-06T15:05:21.560Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150575 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ea/seatmap status=200 bytes=45529 duration_ms=0.264 trace_id=ae7faa9f16b3fdd1bbfeb25308481119 span_id=41c9e51f91dbe253
+soldout-1   | time=2026-12-06T15:05:21.560Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150534 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=29.577 trace_id=78f2dcbe23c8f3c6b9ecce1da6c7f34a span_id=a7221d8f9ae85c4b
+soldout-1   | time=2026-12-06T15:05:21.560Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150533 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=29.797 trace_id=f7c4df3ad3b14d07b497a70d6547db20 span_id=331c1a15f0c4721e
+soldout-1   | time=2026-12-06T15:05:21.561Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150579 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ec/seatmap status=200 bytes=46056 duration_ms=0.43 trace_id=15262830dfdf81c8190bbf6ba412aa6d span_id=00a600e2a458dc24
+soldout-1   | time=2026-12-06T15:05:21.561Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150532 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=32.393 trace_id=c331d0f16b148efa2b0798d0ed4ab5aa span_id=b01d2d471dfd0d5c
+soldout-1   | time=2026-12-06T15:05:21.562Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150563 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=8.21 trace_id=eb80c8ca54f7b437f7f97aa728d542ed span_id=9abc442aa10a647d
+soldout-1   | time=2026-12-06T15:05:21.563Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150565 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=6.781 trace_id=f46dc1288ed42000475b32e324acd1a1 span_id=a8fa085887d724e3
+soldout-1   | time=2026-12-06T15:05:21.563Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150561 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=9.578 trace_id=ddbe7243ce2e97913133441abcdb4938 span_id=3ed1406cc6dfa420
+soldout-1   | time=2026-12-06T15:05:21.563Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150568 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=246 duration_ms=6.808 trace_id=5515f12e6e38d1e994b71ce0328d36da span_id=7c17282f83d83089
+soldout-1   | time=2026-12-06T15:05:21.564Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150535 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=33.258 trace_id=e6130459d9d990972009c43b435144ed span_id=542c4f11388461a2
+soldout-1   | time=2026-12-06T15:05:21.564Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150538 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=30.72 trace_id=506fd2e3e27d173ea7816561244deda7 span_id=4bd7d8710466cdb7
+soldout-1   | time=2026-12-06T15:05:21.564Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150540 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=28.262 trace_id=c1205f432013a84a92f2a1be1e08f9a8 span_id=b627b35700a501b4
+soldout-1   | time=2026-12-06T15:05:21.565Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150528 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=37.394 trace_id=01360f1cd07ca65cfcdf2d6094b14a88 span_id=802a098844f769b2
+soldout-1   | time=2026-12-06T15:05:21.565Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150571 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=6.938 trace_id=dac158453e1630690b732b7207738c94 span_id=a5002a1a14f32d27
+soldout-1   | time=2026-12-06T15:05:21.565Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150567 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=8.914 trace_id=b4d646b1af72947d520b8f858d15813c span_id=00bd69f78f0b0442
+soldout-1   | time=2026-12-06T15:05:21.566Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150573 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=6.737 trace_id=b6c05357e75d9e5ce73c43c3d95f3cda span_id=e1ba82a51261ea89
+soldout-1   | time=2026-12-06T15:05:21.566Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150580 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=6.051 trace_id=3a68ffd930c8fd32b43ea3f666f7d72b span_id=d831ff1187d31086
+soldout-1   | time=2026-12-06T15:05:21.567Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150576 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=7.438 trace_id=673950ba3dc73aecc7ce080775a6289d span_id=2ee9914e6915ec0c
+soldout-1   | time=2026-12-06T15:05:21.567Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150541 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=30.926 trace_id=6f8d2ebfef036e4700424681b87011c0 span_id=95fe904339e25aa4
+soldout-1   | time=2026-12-06T15:05:21.568Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150572 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=246 duration_ms=8.985 trace_id=8140af5afdd6d39a2cf5860a16dacc0f span_id=4271d00b70b257bd
+soldout-1   | time=2026-12-06T15:05:21.568Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150543 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=30.225 trace_id=2bbffcf629cc6637472a88a8dbbf6051 span_id=9d1726eae297ba8b
+soldout-1   | time=2026-12-06T15:05:21.568Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150577 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=8.344 trace_id=224d12886d6271ebfaf6182598821ae6 span_id=ab1be343140c8383
+soldout-1   | time=2026-12-06T15:05:21.569Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150582 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=7.815 trace_id=9e9e76342be44aca4f13853e9091a2a4 span_id=f7d521a940c7bd3d
+soldout-1   | time=2026-12-06T15:05:21.570Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150581 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=9.236 trace_id=6b9c925a1cdf30bffbc4677c17832b75 span_id=cfb3ca2e43a1bbcd
+soldout-1   | time=2026-12-06T15:05:21.571Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150546 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=28.769 trace_id=e3f57ef158873dddf376287bb6bdb439 span_id=bd2fbaa8d8b9f873
+soldout-1   | time=2026-12-06T15:05:21.571Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150588 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.704 trace_id=d208b4950d3ea9872b7449e079e7ef25 span_id=520cc90c687ffc7c
+soldout-1   | time=2026-12-06T15:05:21.571Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150587 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=7.232 trace_id=5c98980fc9873e5764cc31f68e67b51a span_id=10c258ed20a9680e
+soldout-1   | time=2026-12-06T15:05:21.572Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150548 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=29.482 trace_id=b1451fc422047e8ab38070e2ee08d7f3 span_id=d8af3fbca4ceb953
+soldout-1   | time=2026-12-06T15:05:21.574Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150594 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.192 trace_id=afc46a3fb6ee2f8d864de0f73173e797 span_id=ab6a998a4de5be56
+soldout-1   | time=2026-12-06T15:05:21.574Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150597 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.24 trace_id=0c56607272704826a751f60f4684494b span_id=335b3dd89ec3f48c
+soldout-1   | time=2026-12-06T15:05:21.627Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150600 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=55.552 trace_id=bd2f81d7f9267fe06a2f0f587ac9e9f0 span_id=91d0dc8c4b25ab7f
+soldout-1   | time=2026-12-06T15:05:21.627Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150556 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=76.542 trace_id=8220efec2041252b6728de3ba7768c16 span_id=a5652b59224668a4
+soldout-1   | time=2026-12-06T15:05:21.628Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150555 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=78.29 trace_id=e9b731176aae6c48f10563978685d907 span_id=cb497db63871c79f
+soldout-1   | time=2026-12-06T15:05:21.629Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150557 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=78.531 trace_id=eda0a85826d0273738056d177b1d08a4 span_id=1323b56a9a0be1b8
+soldout-1   | time=2026-12-06T15:05:21.629Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150608 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ea/seatmap status=200 bytes=45529 duration_ms=0.463 trace_id=d76eebfb4d1939d75444b7eb47edb921 span_id=96993f05df8feee1
+soldout-1   | time=2026-12-06T15:05:21.630Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150609 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ec/seatmap status=200 bytes=46056 duration_ms=0.364 trace_id=13bd8d3fa4b1635cf680ad4df6de75e9 span_id=ab34ad49b39350d0
+soldout-1   | time=2026-12-06T15:05:21.630Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150603 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=58.141 trace_id=1a3f434932b6a84dd81998180be4eaf8 span_id=e95478dd7f57fbe6
+soldout-1   | time=2026-12-06T15:05:21.632Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150560 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=78.689 trace_id=57f7be7c5cd5b9b9fd6613347577ed8a span_id=150dacba609baa52
+soldout-1   | time=2026-12-06T15:05:21.633Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150559 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=79.699 trace_id=c744a3e458fc3219c6109d2fedc8712d span_id=f0603ecd1b6ce409
+soldout-1   | time=2026-12-06T15:05:21.633Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150607 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.908 trace_id=f5a6063e7a2ed78c14c6caf842105135 span_id=7027e7c1b044acc0
+soldout-1   | time=2026-12-06T15:05:21.634Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150566 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=78.038 trace_id=a60889a630c0bd63c7467e268bdadbc8 span_id=4e31ac77e929db45
+soldout-1   | time=2026-12-06T15:05:21.637Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150570 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=78.938 trace_id=3723d423ed587405a2f1e6cedb17fcbe span_id=d62dab0d8f322e56
+soldout-1   | time=2026-12-06T15:05:21.637Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150610 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=6.343 trace_id=be292554c9351bc11834d04de7e6d9e4 span_id=5132c35739f2147c
+soldout-1   | time=2026-12-06T15:05:21.638Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150585 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=74.335 trace_id=70ee21bb2e53e22654786e935dc38736 span_id=c6cd1f8889e49c13
+soldout-1   | time=2026-12-06T15:05:21.638Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150574 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=78.83 trace_id=77e2e20a78fff358e9efe875ac4b2d2c span_id=4a86b7bfaebfbe9b
+soldout-1   | time=2026-12-06T15:05:21.638Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150578 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=78.03 trace_id=7b8bde1d5009b5d2a8bd43b592a44e2d span_id=4179821cfec11982
+soldout-1   | time=2026-12-06T15:05:21.638Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150612 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.835 trace_id=cf0bd31276a8563da541a10ff3eb1ab6 span_id=24bad6792d3d9ddb
+soldout-1   | time=2026-12-06T15:05:21.638Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150584 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=74.875 trace_id=0179b1ab767e608931e01e455a16c4c9 span_id=88c914590be98116
+soldout-1   | time=2026-12-06T15:05:21.638Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150613 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.917 trace_id=c68d2c7a3c7cebaced3c11885308144a span_id=783c51eac58a8871
+soldout-1   | time=2026-12-06T15:05:21.639Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150619 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ea/seatmap status=200 bytes=45529 duration_ms=0.273 trace_id=0c9fc26953ad650cddc948cff7d87730 span_id=886e293006eb2eed
+soldout-1   | time=2026-12-06T15:05:21.639Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150583 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=76.606 trace_id=938fb5f27eb53d5b34088e44e6763317 span_id=17148df9bc58a46d
+soldout-1   | time=2026-12-06T15:05:21.640Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150586 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=76.424 trace_id=31d62addcb071e92c78003f47e945b97 span_id=0d64ce5d990ecf6f
+soldout-1   | time=2026-12-06T15:05:21.641Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150590 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=75.367 trace_id=8b43f1eab8d592201aa85e75b88885dc span_id=e24520c448e5a930
+soldout-1   | time=2026-12-06T15:05:21.642Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150591 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=75.397 trace_id=4806d4dc933785b681aa82412ca8d3a3 span_id=6ef49f9c6da4aab7
+soldout-1   | time=2026-12-06T15:05:21.642Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150589 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=76.848 trace_id=6648666d18760259857d235956f2f70d span_id=12120aa7ad857636
+soldout-1   | time=2026-12-06T15:05:21.642Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150626 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ea/seatmap status=200 bytes=45529 duration_ms=0.422 trace_id=edbdcceb58aa668be8fc3b10a785ed90 span_id=b3809d3bbe75532d
+soldout-1   | time=2026-12-06T15:05:21.643Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150618 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.621 trace_id=214a77d2bc3c1e7e0c89d96ae0a6ba1d span_id=43042c28a3d4796a
+soldout-1   | time=2026-12-06T15:05:21.643Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150627 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003e9/seatmap status=200 bytes=44422 duration_ms=0.367 trace_id=6325c8c183845c6ea335f0d7c6b70c9f span_id=686390e6cf509580
+soldout-1   | time=2026-12-06T15:05:21.643Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150592 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=76.312 trace_id=d2f5adb43c9432f5962d23eee6fdcfa5 span_id=802369629ea3bbbf
+soldout-1   | time=2026-12-06T15:05:21.644Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150615 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.925 trace_id=7cd5f9fad3d325cb9cb4791fec3fe1ac span_id=bf50ad0dd4c9433d
+soldout-1   | time=2026-12-06T15:05:21.644Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150628 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003eb/seatmap status=200 bytes=46056 duration_ms=0.557 trace_id=44a1393248b0a2b3b1292dab2aa3a7b3 span_id=d8cf27332589050c
+soldout-1   | time=2026-12-06T15:05:21.644Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150621 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.675 trace_id=fe31c61aa0f49545f2ee010d759e4e75 span_id=3573d982fa50b063
+soldout-1   | time=2026-12-06T15:05:21.644Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150598 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=74.376 trace_id=f14f5d715630681a2852de8ece955802 span_id=d3482a79201554bb
+soldout-1   | time=2026-12-06T15:05:21.645Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150593 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=76.594 trace_id=fe323ccacbfbccbe508725d22d87d38c span_id=040ea31076046b66
+soldout-1   | time=2026-12-06T15:05:21.647Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150599 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=75.767 trace_id=9db27b572575634e11ebfaf61dc726d5 span_id=ff94a1e2e80d6da8
+soldout-1   | time=2026-12-06T15:05:21.647Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150595 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=78.468 trace_id=0c02124e6163c6b138e8300e9bad2ac2 span_id=c05ded3d631dccbc
+soldout-1   | time=2026-12-06T15:05:21.647Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150602 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=75.515 trace_id=2ad7be0975e1a8335c9051fabaa1085d span_id=3b560f6394e1935a
+soldout-1   | time=2026-12-06T15:05:21.648Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150601 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=76.372 trace_id=2e7fa89db338a91e5123e17d3ae344ee span_id=83ea272c2c36058e
+soldout-1   | time=2026-12-06T15:05:21.648Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150635 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003eb/seatmap status=200 bytes=46056 duration_ms=1.528 trace_id=6d2705a35ccc17485020df25da71fab9 span_id=eb36e34214444641
+soldout-1   | time=2026-12-06T15:05:21.648Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150596 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=79.052 trace_id=d0322bdea1ad96bd6c555ac79d17e2eb span_id=c79f7de4dccb7f71
+soldout-1   | time=2026-12-06T15:05:21.648Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150623 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=8.889 trace_id=fdaf21f70eba9031f9c4e6381fc9ebdb span_id=a2015a7abe4dce28
+soldout-1   | time=2026-12-06T15:05:21.648Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150624 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=7.975 trace_id=a94bc757cc29b4c9d5763076ab5954a0 span_id=81230f977f780d66
+soldout-1   | time=2026-12-06T15:05:21.648Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150617 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=9.983 trace_id=685f12eff9b0b7b29c64ccfcf4c060f4 span_id=9e359c929a654100
+soldout-1   | time=2026-12-06T15:05:21.649Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150604 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=74.414 trace_id=15d2c45d06f31432eb7a735a82b0cef1 span_id=44a1be0936e6489a
+soldout-1   | time=2026-12-06T15:05:21.649Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150625 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=6.953 trace_id=6a0b4959f4b1a1be1d37316738ca2d05 span_id=c41a9dec17feda5d
+soldout-1   | time=2026-12-06T15:05:21.649Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150634 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.773 trace_id=8b7c76eda3dfe1f78aa6b365b1c32590 span_id=8fc2c304576a3559
+soldout-1   | time=2026-12-06T15:05:21.649Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150630 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.004 trace_id=e115fc6680f3d6ca4c3229561ce77760 span_id=931091d0ad249853
+soldout-1   | time=2026-12-06T15:05:21.649Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150640 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ec/seatmap status=200 bytes=46056 duration_ms=0.52 trace_id=2ad203813fff6cf4cb46998f6a74fc8b span_id=4ae31dd848b85ad7
+soldout-1   | time=2026-12-06T15:05:21.650Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150632 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.415 trace_id=24783000e6065403341acd1bae91992e span_id=452d53a76be0d583
+soldout-1   | time=2026-12-06T15:05:21.650Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150645 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ec/seatmap status=200 bytes=46056 duration_ms=0.334 trace_id=62ea6175b94014f340ca5b16bba1026d span_id=7c82b9113073dfa2
+soldout-1   | time=2026-12-06T15:05:21.651Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150605 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=76.183 trace_id=b4a52644d7fbc342a9c7079c3fb4f61f span_id=0e0f5f342057da76
+soldout-1   | time=2026-12-06T15:05:21.651Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150606 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=23.782 trace_id=06206c1a2d7645ee0ae99ba26f4a09bc span_id=5f18ff2c3afd675a
+soldout-1   | time=2026-12-06T15:05:21.653Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150637 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.435 trace_id=6df0b3b1eef2c87e8c8b069b073862c8 span_id=84c3089d8c689a4c
+soldout-1   | time=2026-12-06T15:05:21.654Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150636 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=5.774 trace_id=39993c711ff33012a56169022f3e57c4 span_id=948f917abe8a2270
+soldout-1   | time=2026-12-06T15:05:21.655Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150646 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.571 trace_id=8a21a09300d140a657755e1765693dc0 span_id=cb4db9e96fe33ee1
+soldout-1   | time=2026-12-06T15:05:21.659Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150611 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=28.372 trace_id=2694b12e350eb59d410ccb2627a1def6 span_id=a29e53fee6fdb4df
+soldout-1   | time=2026-12-06T15:05:21.660Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150648 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=8.979 trace_id=2d90392aa1aea95528953d3fbf6cbc5f span_id=ac973a6a7301f4d2
+soldout-1   | time=2026-12-06T15:05:21.663Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150622 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=24.638 trace_id=ac2e9ee7b273b345339de4be1a0e58f3 span_id=9b8c96f41fa822b4
+soldout-1   | time=2026-12-06T15:05:21.666Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150614 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=31.597 trace_id=fc8fd01acb212a0779cfca851f95dece span_id=eae1a8086f73eb90
+soldout-1   | time=2026-12-06T15:05:21.667Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150620 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=28.877 trace_id=acbf17aecf1210bc5acd102fe08277bf span_id=b70722313c906f72
+soldout-1   | time=2026-12-06T15:05:21.668Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150616 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=30.153 trace_id=69aba6a27c2d10111ea97c8080575509 span_id=b1d042846486656e
+soldout-1   | time=2026-12-06T15:05:21.669Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150631 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=24.24 trace_id=e0c2b5db4ae3def04629b78d52c32d3e span_id=bb340b00c4967287
+soldout-1   | time=2026-12-06T15:05:21.670Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150654 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=3.364 trace_id=a77eaef6e9003f7ae9698fb46e97c110 span_id=81a9fc6c5e2d9f4a
+soldout-1   | time=2026-12-06T15:05:21.670Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150629 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=26.217 trace_id=a4054731ea7a846c9593430356517155 span_id=1f9fc711419bb3ae
+soldout-1   | time=2026-12-06T15:05:21.671Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150633 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=26.835 trace_id=84d260c352197777e8ad392fbd58a119 span_id=c14084fbd08a1c53
+soldout-1   | time=2026-12-06T15:05:21.672Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150655 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.873 trace_id=e0d619d20288b2c44be947333a25d0ac span_id=ad20daab147ceb43
+soldout-1   | time=2026-12-06T15:05:21.672Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150652 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=246 duration_ms=11.447 trace_id=f7d94aa0be99be9ef53285ffc4b2e7ea span_id=c3eb381e208a4aa3
+soldout-1   | time=2026-12-06T15:05:21.672Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150643 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=22.914 trace_id=fa68e7c1c9abc0cc112d5983bf569af7 span_id=63ccad06f2e0603d
+soldout-1   | time=2026-12-06T15:05:21.673Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150638 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=24.431 trace_id=a70ca2f906d45d4f4bbff5d8772cf013 span_id=1b31f94447803b36
+soldout-1   | time=2026-12-06T15:05:21.673Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150639 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=24.862 trace_id=1cb4e7349efb375d7065a87a6e75ca1c span_id=a497ec9d8e9ec625
+soldout-1   | time=2026-12-06T15:05:21.674Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150647 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=23.356 trace_id=b6d4295659c58f027595aa79c1f01e73 span_id=eb2c26f89ef81b5a
+soldout-1   | time=2026-12-06T15:05:21.674Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150656 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.903 trace_id=b81b2de55dd019addfc5654fbe6d04ad span_id=aa2e7dfa3f4677fd
+soldout-1   | time=2026-12-06T15:05:21.674Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150658 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=246 duration_ms=3.774 trace_id=d148c99287339880d820270b88326117 span_id=3e0028067f091fcc
+soldout-1   | time=2026-12-06T15:05:21.675Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150641 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=26.051 trace_id=88244d8c0183ae14af6dee17f9781afd span_id=9ee9fba95b3c2c94
+soldout-1   | time=2026-12-06T15:05:21.676Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150642 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=26.386 trace_id=a6f37ba9bb4c2bb897c1a2b5cfce6012 span_id=106b01c8f3dae3b7
+soldout-1   | time=2026-12-06T15:05:21.676Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150650 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=20.845 trace_id=c0148206cbb013444638c8f6f7deb9f1 span_id=f0d1c11065d34007
+soldout-1   | time=2026-12-06T15:05:21.676Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150651 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=20.101 trace_id=e29486036d0eacee862e5fa11c592e5f span_id=be4c7fcef1a4bd9a
+soldout-1   | time=2026-12-06T15:05:21.676Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150644 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=26.499 trace_id=e82ee477e89a25e60d58999867bd44a8 span_id=d8b70f8b2bd02a2f
+soldout-1   | time=2026-12-06T15:05:21.676Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150649 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=22.281 trace_id=e188929aff4847b3fec228750e5f1c43 span_id=4d21cd21907da68b
+soldout-1   | time=2026-12-06T15:05:21.677Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150670 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003eb/seatmap status=200 bytes=46056 duration_ms=0.303 trace_id=f792c8f7f11486b22a1c352ec14d9904 span_id=6e849b7777369626
+soldout-1   | time=2026-12-06T15:05:21.677Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150659 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.845 trace_id=089a05a737635862e9349de021d0e5cc span_id=f1c2cef6938e9c1d
+soldout-1   | time=2026-12-06T15:05:21.677Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150663 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.044 trace_id=7235cafabbc62636ae8d3b3a3848193c span_id=a3bb0ce3c23e154f
+soldout-1   | time=2026-12-06T15:05:21.679Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150661 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=6.02 trace_id=ef9f17e21c9fab2341620334202941ce span_id=f5734fbfb14b62b3
+soldout-1   | time=2026-12-06T15:05:21.679Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150665 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.439 trace_id=403224b4b4a30508c4ff3b66c25ace18 span_id=a70cd757fa536fe3
+soldout-1   | time=2026-12-06T15:05:21.679Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150668 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=3.906 trace_id=25f8668292c14860291c0e3f5c3ec08e span_id=b5853a5f2e760273
+soldout-1   | time=2026-12-06T15:05:21.680Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150669 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.257 trace_id=8d80c17d494cd50c5106aef7e8811ff9 span_id=53ce8944db4e79d2
+soldout-1   | time=2026-12-06T15:05:21.681Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150671 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.275 trace_id=22fc7262a8009f8445b31fc00bbb97f6 span_id=f89364be6ae72134
+soldout-1   | time=2026-12-06T15:05:21.681Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150667 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=246 duration_ms=5.779 trace_id=c9df68dc21a2b25af8508d0e1f3c7b4b span_id=2299c1ce16db88b1
+soldout-1   | time=2026-12-06T15:05:21.723Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150653 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=62.514 trace_id=ddad918862819b4b16c1e9a73273d207 span_id=cbad52fe589c05f7
+soldout-1   | time=2026-12-06T15:05:21.724Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150674 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=46.592 trace_id=758dd778ee3ef07d171c579b05b0177e span_id=79a2c6a1b703dc0f
+soldout-1   | time=2026-12-06T15:05:21.724Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150672 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=47.507 trace_id=df32944976ef8377b006691ea5b5e532 span_id=002af4399d985426
+soldout-1   | time=2026-12-06T15:05:21.724Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150673 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=47.435 trace_id=7d26d83c5f6929f526daed48c6ac7466 span_id=a082770d90e9a771
+soldout-1   | time=2026-12-06T15:05:21.739Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150657 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=68.781 trace_id=47fc397813a9f8012ac8491ddce8145e span_id=f91a2391126b66fd
+soldout-1   | time=2026-12-06T15:05:21.740Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150660 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=68.223 trace_id=e6576dbfb42254b4ee3670160657866b span_id=fa7fc76ae4fcea5b
+soldout-1   | time=2026-12-06T15:05:21.741Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150662 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=68.043 trace_id=92e5af72c60b1c6e0fdb1493fddf14c5 span_id=303a8fdc57395a66
+soldout-1   | time=2026-12-06T15:05:21.743Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150666 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=67.829 trace_id=78cf3cf32baa0f99d2436a84810f1898 span_id=1713d6a6bc902dbc
+soldout-1   | time=2026-12-06T15:05:21.743Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150684 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=19.009 trace_id=0146cd77b88ab331bdda477f1f58c331 span_id=a6a7e4e890127e83
+soldout-1   | time=2026-12-06T15:05:21.743Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150675 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=65.945 trace_id=df7d8d5857afd0c1120891bb67aaf99e span_id=08a14be3f330f933
+soldout-1   | time=2026-12-06T15:05:21.743Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150664 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=68.768 trace_id=2d3a30397cde1ecdaa205fe7469cc390 span_id=944ce89dfd2016c3
+soldout-1   | time=2026-12-06T15:05:21.743Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150679 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=63.601 trace_id=9eb8996bfc474292a26d12a13c18e2c3 span_id=b0ca8097d2a2f890
+soldout-1   | time=2026-12-06T15:05:21.744Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150676 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=66.083 trace_id=5fec53647e1f3568a7a1061960e3a069 span_id=012f2eb1b29a624f
+soldout-1   | time=2026-12-06T15:05:21.745Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150680 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=63.683 trace_id=9d3b054bbb2c5feb554a6f9206c2ede3 span_id=5de30a2e5976e4ff
+soldout-1   | time=2026-12-06T15:05:21.745Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150681 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=63.563 trace_id=e29bdd8f7a301331790d3bdbf043a93e span_id=21a8d0bacc89d9f0
+soldout-1   | time=2026-12-06T15:05:21.745Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150677 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=65.592 trace_id=2285a292117af74444241c5c8cd111e2 span_id=82a723501a14ddb7
+soldout-1   | time=2026-12-06T15:05:21.745Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150682 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=63.974 trace_id=4f1ebb3007fe54419b1a43dfdce9faad span_id=de625c93794001a6
+soldout-1   | time=2026-12-06T15:05:21.746Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150678 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=65.899 trace_id=f97c5ed48afe428883cfe2b8a11693fa span_id=ee8378d37be503da
+soldout-1   | time=2026-12-06T15:05:21.746Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150692 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ea/seatmap status=200 bytes=45529 duration_ms=0.437 trace_id=a30ca68f25514ea99ada836fca5e7c60 span_id=6dc21516250a9c8a
+soldout-1   | time=2026-12-06T15:05:21.746Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150685 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=21.804 trace_id=88205b4ef8f12c5a8aafab7c28149671 span_id=9eeec24307180d4d
+soldout-1   | time=2026-12-06T15:05:21.747Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150687 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=3.29 trace_id=9ce20536ab0760cff8e7aab187e30782 span_id=5040f02b22628555
+soldout-1   | time=2026-12-06T15:05:21.747Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150686 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=22.282 trace_id=abe0452ab2cc8d79aff1875c5e3891e3 span_id=c63e23c9b0867751
+soldout-1   | time=2026-12-06T15:05:21.748Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150691 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=3.694 trace_id=37d6571bbe1ed8d3da48d07eb6da7981 span_id=448c33f1c26cad02
+soldout-1   | time=2026-12-06T15:05:21.748Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150688 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.016 trace_id=3e0d2d3aa479a64a07f68defb073eb96 span_id=bb5857982a8846e5
+soldout-1   | time=2026-12-06T15:05:21.748Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150689 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.039 trace_id=ddaff91c6da2f71dde22c63b660d5f95 span_id=21f6cb54c5b1fd1f
+soldout-1   | time=2026-12-06T15:05:21.748Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150690 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=3.963 trace_id=6b03f2dc0a2cad080259b81c608e8f6f span_id=5b7d3e10a04d690c
+soldout-1   | time=2026-12-06T15:05:21.749Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150694 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.856 trace_id=38a92e793ede18e01406009e14f7f53b span_id=37d8f94ddba06266
+soldout-1   | time=2026-12-06T15:05:21.749Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150695 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.867 trace_id=b7c9f746c9d1974c40dca679d3884b11 span_id=536dafda2a08c8be
+soldout-1   | time=2026-12-06T15:05:21.749Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150693 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=3.655 trace_id=238ff0ae66adb2821701700d21b12250 span_id=bb556d1c31240df6
+soldout-1   | time=2026-12-06T15:05:21.750Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150696 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=1.942 trace_id=cf3efe018749ebf9d6a22dc6da13a2a3 span_id=8e8a460d78e4748f
+soldout-1   | time=2026-12-06T15:05:21.756Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150699 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.499 trace_id=d7efa8885fc24b4e903dadeb9b99cf2f span_id=f79cd3089a22a5c1
+soldout-1   | time=2026-12-06T15:05:21.756Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150698 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.777 trace_id=12e0a310d3543f3fb61fb1addae514d5 span_id=a728692c70bb8140
+soldout-1   | time=2026-12-06T15:05:21.756Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150697 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=8.143 trace_id=1a95746e355739e024adaddbfac4dd2d span_id=92ba8f683661f98c
+soldout-1   | time=2026-12-06T15:05:21.757Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150701 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=8.229 trace_id=9ee57630ea639b7525981bdf0a220522 span_id=cd53acbbeff7f5b5
+soldout-1   | time=2026-12-06T15:05:21.757Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150706 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ec/seatmap status=200 bytes=46056 duration_ms=0.309 trace_id=fae834829b660eff847692a20ad45c83 span_id=9ee86bdf46e7499e
+soldout-1   | time=2026-12-06T15:05:21.757Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150700 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=8.485 trace_id=0f9e3e7389f40828b3a8b33b96c00b17 span_id=d9fde5701b443c25
+soldout-1   | time=2026-12-06T15:05:21.757Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150702 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.752 trace_id=cb7399768b8befb7218d0c19e515de5c span_id=26041139ffec2878
+soldout-1   | time=2026-12-06T15:05:21.757Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150709 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003ea/seatmap status=200 bytes=45529 duration_ms=0.247 trace_id=285501a130750175e5c197d4396125ee span_id=13fd91723746c38b
+soldout-1   | time=2026-12-06T15:05:21.758Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150703 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.782 trace_id=a4af25876cd1482aa98497827b86d927 span_id=32e0e266abf91fa3
+soldout-1   | time=2026-12-06T15:05:21.758Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150711 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003e9/seatmap status=200 bytes=44422 duration_ms=0.297 trace_id=45f13fadccf22235654a2ce61b5e2f25 span_id=55958534f7112df3
+soldout-1   | time=2026-12-06T15:05:21.758Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150714 method=GET route=/v1/events/{id}/sectors/{sector_id}/seatmap path=/v1/events/10000000-0000-4000-8000-000000000001/sectors/30000000-0000-4000-8000-0000000003eb/seatmap status=200 bytes=46056 duration_ms=0.341 trace_id=5249a2379539143907b39e83f3df5901 span_id=d4ebe2a03cd58ea5
+soldout-1   | time=2026-12-06T15:05:21.759Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150704 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=8.63 trace_id=323aca83bf9989d16f652bf34d7ba860 span_id=3ed33523190589bb
+soldout-1   | time=2026-12-06T15:05:21.759Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150707 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.17 trace_id=a6eb3999f9aba1d437b293bb23aaea07 span_id=34c7d6488509321c
+soldout-1   | time=2026-12-06T15:05:21.759Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150705 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=8.207 trace_id=61fcf5b626c724e7d4dbb62b9a3a58ad span_id=7f49f776446a4445
+soldout-1   | time=2026-12-06T15:05:21.760Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150708 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.787 trace_id=daf318e6f1e9901739726182d6013894 span_id=5db6bc162cb8cb85
+soldout-1   | time=2026-12-06T15:05:21.760Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150712 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.013 trace_id=a50854bb4c19b92abe2c840ebe5b743e span_id=2ffb8438ca4ccf6e
+soldout-1   | time=2026-12-06T15:05:21.760Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150710 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.757 trace_id=a986f2f4a1f35b58fef75cc8411d3574 span_id=5a54cfca21bdc1c6
+soldout-1   | time=2026-12-06T15:05:21.761Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150715 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=244 duration_ms=2.113 trace_id=e573dc169cf8581ec67baa6ecbbcafc5 span_id=3c682506a773c4df
+soldout-1   | time=2026-12-06T15:05:21.761Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150713 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=3.305 trace_id=64c72da2203003153c93865c63d7f58a span_id=2a3444e6df15360a
+soldout-1   | time=2026-12-06T15:05:21.762Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150716 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=3.08 trace_id=645a71d5ff6d2819ff870f806932f0ad span_id=3341217f9ef23cf6
+soldout-1   | time=2026-12-06T15:05:21.763Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150717 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=4.043 trace_id=727d624828db7de33bc7a81796944585 span_id=2a098a5d1ce632db
+soldout-1   | time=2026-12-06T15:05:21.768Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150719 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.63 trace_id=592c85ddd9111415a69f22cc10b8315a span_id=b9e184c1f935327c
+soldout-1   | time=2026-12-06T15:05:21.768Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150718 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=8.729 trace_id=3acdfc484951612776063ed914fc4d67 span_id=9aefc84369f78f52
+soldout-1   | time=2026-12-06T15:05:21.768Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150721 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.668 trace_id=bf66c6ce8e1f4d04f44dc47294d922a1 span_id=130d1a37e48a1677
+soldout-1   | time=2026-12-06T15:05:21.768Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150720 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.946 trace_id=7bda95c0e6bc6900cb9828756af2e09a span_id=6bbba8e7acb8675c
+soldout-1   | time=2026-12-06T15:05:21.769Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150722 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.521 trace_id=479979f9574dd0e9336f7dc48cd4aee0 span_id=271c8b992351cb62
+soldout-1   | time=2026-12-06T15:05:21.769Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150723 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.098 trace_id=778ee23c064baa77ae74a8a9dce62d12 span_id=987ef4b72bfe2770
+soldout-1   | time=2026-12-06T15:05:21.770Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150724 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.011 trace_id=e37a99bcfd0bbbde5b68c0afd6d5c782 span_id=f74c912762adbffe
+soldout-1   | time=2026-12-06T15:05:21.770Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150727 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=1.966 trace_id=9fa4888b93193e5cc64f481a53c27319 span_id=58d701160cbccc79
+soldout-1   | time=2026-12-06T15:05:21.770Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150725 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=6.839 trace_id=be8d73303635b40aaec8144fa5062e54 span_id=263b26c892d3cce3
+soldout-1   | time=2026-12-06T15:05:21.771Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150726 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.39 trace_id=5f7cfb699245f715df6557f9844aaaa0 span_id=617cb8eb769a8815
+soldout-1   | time=2026-12-06T15:05:21.771Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150728 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.374 trace_id=21996d6b1cc13042df907237e4568b49 span_id=e4ade3fe3365bc4e
+soldout-1   | time=2026-12-06T15:05:21.771Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150730 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=1.618 trace_id=ae1857458b179cdb34f7ce76cf518d9d span_id=d7253548539bc11b
+soldout-1   | time=2026-12-06T15:05:21.772Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150729 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.332 trace_id=c8c68fe4fb0d435d462df0b4371009b3 span_id=3fe3da40fae28870
+soldout-1   | time=2026-12-06T15:05:21.772Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150731 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=1.957 trace_id=aa1ec5961a0a3318e71e14212c82c982 span_id=8a5e92e181be4217
+soldout-1   | time=2026-12-06T15:05:21.773Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150733 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=1.605 trace_id=9471790012b9a4a69c23264bbe7afa43 span_id=4425fd1944e77f30
+soldout-1   | time=2026-12-06T15:05:21.778Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150734 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=6.57 trace_id=ab0b70da507870ead6a9a56ba6405cfa span_id=7326865966e51f83
+soldout-1   | time=2026-12-06T15:05:21.778Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150732 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.398 trace_id=23e793fb319378958f6507249a16a203 span_id=b8bb50216b44f1f6
+soldout-1   | time=2026-12-06T15:05:21.779Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150737 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.162 trace_id=1b460b5dc2ef7e2f19e4f956ea5bea65 span_id=598445cd89b2b866
+soldout-1   | time=2026-12-06T15:05:21.779Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150735 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.939 trace_id=587b1c263788b5e3da507b4f208ca369 span_id=939820f7ad425bea
+soldout-1   | time=2026-12-06T15:05:21.779Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150736 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.486 trace_id=6a74f2389550bca8372efa2d846db10c span_id=d94c789b02e32a43
+soldout-1   | time=2026-12-06T15:05:21.780Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150738 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=7.131 trace_id=9d6eb6a4d4b1ce7b3294700617ac992a span_id=728395ceee895114
+soldout-1   | time=2026-12-06T15:05:21.781Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150740 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.866 trace_id=b40baccf9ab8cd62c8bdf3fc78236472 span_id=b8173739a6a8253c
+soldout-1   | time=2026-12-06T15:05:21.782Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150742 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=2.336 trace_id=50aeca349353db1b143178704c47ea65 span_id=c50229e3d38f5eb2
+soldout-1   | time=2026-12-06T15:05:21.783Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150743 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=244 duration_ms=2.647 trace_id=4f1ac52715bb947f9ae4d68a6e58ad6b span_id=92c03425508380ea
+soldout-1   | time=2026-12-06T15:05:21.836Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150744 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=54.226 trace_id=fb98b07d797f226ea0c81b2df38e708b span_id=e444d2022551e980
+soldout-1   | time=2026-12-06T15:05:21.836Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150741 method=POST route=/v1/events/{id}/queue/join path=/v1/events/10000000-0000-4000-8000-000000000001/queue/join status=200 bytes=248 duration_ms=56.581 trace_id=da151398ea6478ca8f429356c3027f8b span_id=0d3348c6652804b9
+soldout-1   | time=2026-12-06T15:05:21.837Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150739 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=64.234 trace_id=c942eccd2ac773e0b3933f13ff6f871d span_id=4770187c3414bb43
+soldout-1   | time=2026-12-06T15:05:21.838Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150746 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=55.002 trace_id=3ad86e5cdfbd72d94eae7b11d7c5fb92 span_id=1f16edcefa1edd5f
+soldout-1   | time=2026-12-06T15:05:21.841Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150745 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=58.146 trace_id=fefb99aac0b2d9bfaa35ea9fa8e70188 span_id=b18bf8a3072346a8
+soldout-1   | time=2026-12-06T15:05:21.841Z level=INFO msg=http request_id=b324f5efddbb/ua8Ud0KxUy-150747 method=POST route=/v1/holds path=/v1/holds status=409 bytes=87 duration_ms=4.309 trace_id=90f74ac4de612b9b441aabe541c397dc span_id=2c70a35dffb91f7e
+notifier-1  | time=2026-12-06T15:03:01.104Z level=INFO msg="старт notifier" source=outbox-poll topic=outbox.event.order group=notifier max_attempts=5 backoff="[500ms 1s 2s 4s]" concurrency=256 mailgw=http://mailgw:8090
+pgbouncer-1  | Starting /usr/bin/pgbouncer /etc/pgbouncer/pgbouncer.ini...
+pgbouncer-1  | 2026-12-06 15:02:53.237 UTC [1] LOG kernel file descriptor limit: 1048576 (hard: 1048576); max_client_conn: 1000, max expected fd use: 1092
+pgbouncer-1  | 2026-12-06 15:02:53.238 UTC [1] LOG listening on 0.0.0.0:6432
+pgbouncer-1  | 2026-12-06 15:02:53.238 UTC [1] LOG listening on unix:/tmp/.s.PGSQL.6432
+pgbouncer-1  | 2026-12-06 15:02:53.239 UTC [1] LOG process up: PgBouncer 1.26.1, libevent 2.1.13-stable (epoll), adns: evdns2, tls: OpenSSL 3.5.8 25 Aug 2026
+pgbouncer-1  | 2026-12-06 15:03:51.939 UTC [1] LOG stats: 2254 xacts/s, 5263 queries/s, 320 client parses/s, 11 server parses/s, 3851 binds/s, 0 client logins/s, in 672921 B/s, out 370772 B/s, xact 11521 us, query 3478 us, wait 78 us
+pgbouncer-1  | 2026-12-06 15:04:50.579 UTC [1] LOG stats: 3005 xacts/s, 7037 queries/s, 498 client parses/s, 0 server parses/s, 5018 binds/s, 0 client logins/s, in 909888 B/s, out 509878 B/s, xact 10524 us, query 2916 us, wait 0 us

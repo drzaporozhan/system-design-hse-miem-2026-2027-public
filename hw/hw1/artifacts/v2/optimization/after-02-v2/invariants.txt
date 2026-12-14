@@ -1,0 +1,19 @@
+docker compose -f docker-compose.yml -f compose/lesson-02.yml -f compose/lesson-04.yml -f compose/lite.yml -f '/home/user/projects/system-design-hse-miem-2026-2027-public/hw/hw1/artifacts/v2/optimization/after-02-v2/isolated.yml' --profile tools run --rm invariants
+ Container soldout-v2-baseline-1796571343-36323-postgres-1 Running 
+ Container soldout-v2-baseline-1796571343-36323-postgres-1 Waiting 
+ Container soldout-v2-baseline-1796571343-36323-postgres-1 Healthy 
+ Container soldout-v2-baseline-1796571343-36323-invariants-run-4b98cf12a0ec Creating 
+ Container soldout-v2-baseline-1796571343-36323-invariants-run-4b98cf12a0ec Created 
+ID  Инвариант                                                                      Нарушений  Статус
+I1  нет двух active hold на одно (event, seat)                                     0          OK
+I2  нет двух tickets на одно (event, seat)                                         0          OK
+I3  у каждого paid заказа есть ticket на каждую позицию                            0          OK
+I4  у пользователя ≤ 4 билетов на мероприятие                                      0          OK
+I6  проекция карты (catalog_seat_state) совпадает с истиной (holds) — с занятия 2  0          OK
+I5  каждому paid заказу — ровно одна notification (с занятия 3)                    0          OK
+I7  сумма заказа V2 совпадает с суммой сохранённых цен hold                        0          OK
+I8  счётчик сектора V2 совпадает с оплаченными позициями                           0          OK
+
+active holds=0 confirmed holds=900 orders=900 paid=900 tickets=900
+
+Все инварианты соблюдены.

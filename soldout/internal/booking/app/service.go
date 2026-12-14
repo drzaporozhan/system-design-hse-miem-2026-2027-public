@@ -27,12 +27,15 @@ type Tx interface {
 	LockSeat(ctx context.Context, eventID uuid.UUID, seatID int64) error
 	CountUserHolds(ctx context.Context, eventID, userID uuid.UUID) (int, error)
 	SeatSold(ctx context.Context, eventID uuid.UUID, seatID int64) (bool, error)
+	HoldPrice(ctx context.Context, eventID, sectorID uuid.UUID) (baseMinor, paidSeats int64, enabled bool, err error)
+	ApplySectorSales(ctx context.Context, eventID uuid.UUID, holdIDs []uuid.UUID) error
 	InsertHold(ctx context.Context, h domain.Hold) error
 	GetHoldsForUpdate(ctx context.Context, ids []uuid.UUID) ([]domain.Hold, error)
 	UpdateHold(ctx context.Context, h domain.Hold) error
 	HoldsInOpenOrders(ctx context.Context, ids []uuid.UUID) (bool, error)
 	InsertOrder(ctx context.Context, o domain.Order) error
 	GetOrderForUpdate(ctx context.Context, id uuid.UUID) (domain.Order, error)
+	LockOrderStatus(ctx context.Context, order *domain.Order) error
 	UpdateOrder(ctx context.Context, o domain.Order) error
 	// AppendOutbox — событие в outbox в этой же транзакции (занятие 4): commit публикует, rollback отменяет.
 	AppendOutbox(ctx context.Context, e api.OrderPaidEvent) error
@@ -137,6 +140,17 @@ func (s *Service) CreateHold(ctx context.Context, in api.CreateHoldInput) (api.H
 		}
 		if sold {
 			return api.ErrSeatSold
+		}
+		base, paidSeats, enabled, err := tx.HoldPrice(ctx, in.EventID, seat.SectorID)
+		if err != nil {
+			return err
+		}
+		if enabled {
+			price, err := domain.SeatPrice(base, paidSeats)
+			if err != nil {
+				return fmt.Errorf("booking: цена сектора %s: %w", seat.SectorID, err)
+			}
+			hold.SectorID, hold.PriceMinor = &seat.SectorID, &price
 		}
 		return tx.InsertHold(ctx, hold) // I1: uniq_active_hold → ErrSeatHeld
 	})
@@ -244,6 +258,15 @@ func (s *Service) PayOrder(ctx context.Context, in api.PayOrderInput) (_ api.Ord
 	return s.payOrder(ctx, in)
 }
 
+func lockPaymentOrder(ctx context.Context, tx Tx, order domain.Order) (domain.Order, error) {
+	if order.PricingVersion != domain.DynamicPricing {
+		return tx.GetOrderForUpdate(ctx, order.ID)
+	}
+	// Сумма и позиции фиксируются при создании заказа. После блокировки обновляем его состояние.
+	err := tx.LockOrderStatus(ctx, &order)
+	return order, err
+}
+
 func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order, error) {
 	order, err := s.store.GetOrder(ctx, in.OrderID)
 	if err != nil {
@@ -261,12 +284,16 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 	// 1. hold'ы ещё живы? иначе заказ истекает
 	now := s.now()
 	err = s.store.InTx(ctx, func(tx Tx) error {
-		o, err := tx.GetOrderForUpdate(ctx, in.OrderID)
+		o, err := lockPaymentOrder(ctx, tx, order)
 		if err != nil {
 			return err
 		}
-		if o.Status != api.OrderPending {
+		if o.Status == api.OrderPaid {
+			order = o
 			return nil
+		}
+		if o.Status != api.OrderPending {
+			return api.ErrOrderNotPending
 		}
 		holds, err := tx.GetHoldsForUpdate(ctx, o.HoldIDs)
 		if err != nil {
@@ -288,10 +315,15 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 	if err != nil {
 		return api.Order{}, err
 	}
+	if order.Status == api.OrderPaid {
+		return order.ToAPI(), s.issueTickets(ctx, order)
+	}
 
 	// 2. платёж (идемпотентен по ключу; повтор с тем же ключом не списывает второй раз)
 	key := in.IdempotencyKey
-	if key == "" {
+	if order.PricingVersion == domain.DynamicPricing {
+		key = "v2:order:" + order.ID.String()
+	} else if key == "" {
 		key = "order:" + order.ID.String()
 	}
 	res, err := s.payment.Charge(ctx, api.ChargeRequest{OrderID: order.ID, UserID: order.UserID, AmountMinor: order.AmountMinor, IdempotencyKey: key})
@@ -303,7 +335,7 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 		// FR-4: при неудаче hold снимается
 		var freed []domain.Hold
 		err = s.store.InTx(ctx, func(tx Tx) error {
-			o, err := tx.GetOrderForUpdate(ctx, order.ID)
+			o, err := lockPaymentOrder(ctx, tx, order)
 			if err != nil {
 				return err
 			}
@@ -346,13 +378,22 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 	var paid domain.Order
 	var confirmed []domain.Hold
 	err = s.store.InTx(ctx, func(tx Tx) error {
-		o, err := tx.GetOrderForUpdate(ctx, order.ID)
+		o, err := lockPaymentOrder(ctx, tx, order)
 		if err != nil {
 			return err
 		}
 		if o.Status == api.OrderPaid { // гонка двух pay
 			paid = o
 			return nil
+		}
+		if o.Status != api.OrderPending {
+			return api.ErrOrderNotPending
+		}
+		if o.PricingVersion == domain.DynamicPricing {
+			// Блокировки секторов берутся до hold. При ошибке подтверждения вся прибавка откатывается.
+			if err := tx.ApplySectorSales(ctx, o.EventID, o.HoldIDs); err != nil {
+				return err
+			}
 		}
 		holds, err := tx.GetHoldsForUpdate(ctx, o.HoldIDs)
 		if err != nil {
