@@ -1,0 +1,57 @@
+BEGIN
+Исходная блокировка заказа
+                                                        QUERY PLAN                                                         
+---------------------------------------------------------------------------------------------------------------------------
+ LockRows  (cost=0.28..8.30 rows=1 width=22) (actual time=0.480..0.481 rows=1 loops=1)
+   Buffers: shared hit=2 read=2 dirtied=1
+   ->  Index Scan using orders_pkey on orders  (cost=0.28..8.29 rows=1 width=22) (actual time=0.412..0.413 rows=1 loops=1)
+         Index Cond: (id = '8da94875-cd4b-4cd4-b200-89460250c9b7'::uuid)
+         Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.123 ms
+ Execution Time: 0.509 ms
+(9 rows)
+
+Исходное чтение заказа под блокировкой
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=24.92..24.94 rows=1 width=180) (actual time=0.481..0.481 rows=1 loops=1)
+   Buffers: shared hit=5 read=4
+   ->  Sort  (cost=24.92..24.92 rows=1 width=156) (actual time=0.405..0.406 rows=1 loops=1)
+         Sort Key: h.id
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=5 read=4
+         ->  Nested Loop Left Join  (cost=0.83..24.91 rows=1 width=156) (actual time=0.355..0.357 rows=1 loops=1)
+               Buffers: shared hit=5 read=4
+               ->  Nested Loop Left Join  (cost=0.55..16.60 rows=1 width=132) (actual time=0.189..0.191 rows=1 loops=1)
+                     Buffers: shared hit=4 read=2
+                     ->  Index Scan using orders_pkey on orders o  (cost=0.28..8.29 rows=1 width=116) (actual time=0.018..0.018 rows=1 loops=1)
+                           Index Cond: (id = '8da94875-cd4b-4cd4-b200-89460250c9b7'::uuid)
+                           Buffers: shared hit=3
+                     ->  Index Only Scan using order_items_pkey on order_items oi  (cost=0.28..8.29 rows=1 width=32) (actual time=0.170..0.170 rows=1 loops=1)
+                           Index Cond: (order_id = '8da94875-cd4b-4cd4-b200-89460250c9b7'::uuid)
+                           Heap Fetches: 1
+                           Buffers: shared hit=1 read=2
+               ->  Index Scan using holds_pkey on holds h  (cost=0.28..8.29 rows=1 width=24) (actual time=0.164..0.164 rows=1 loops=1)
+                     Index Cond: (id = oi.hold_id)
+                     Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=212 read=29
+ Planning Time: 6.259 ms
+ Execution Time: 0.599 ms
+(24 rows)
+
+Чтение изменяемого состояния с той же блокировкой
+                                                        QUERY PLAN                                                         
+---------------------------------------------------------------------------------------------------------------------------
+ LockRows  (cost=0.28..8.30 rows=1 width=19) (actual time=0.025..0.026 rows=1 loops=1)
+   Buffers: shared hit=4
+   ->  Index Scan using orders_pkey on orders  (cost=0.28..8.29 rows=1 width=19) (actual time=0.024..0.024 rows=1 loops=1)
+         Index Cond: (id = '8da94875-cd4b-4cd4-b200-89460250c9b7'::uuid)
+         Buffers: shared hit=3
+ Planning Time: 0.039 ms
+ Execution Time: 0.049 ms
+(7 rows)
+
+ROLLBACK

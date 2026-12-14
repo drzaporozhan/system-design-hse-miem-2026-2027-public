@@ -23,12 +23,13 @@ import (
 
 // Интеграционный тест: два (и более) конкурентных hold на одно место → ровно один успех (I1).
 // Требует Docker; пропускается с -short.
-func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
+func bookingTestDB(t *testing.T) (context.Context, *db.Pool) {
+	t.Helper()
 	if testing.Short() {
 		t.Skip("интеграционный тест: нужен Docker (пропуск с -short)")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
-	defer cancel()
+	t.Cleanup(cancel)
 
 	pgc, err := tcpostgres.Run(ctx, "postgres:17-alpine",
 		tcpostgres.WithDatabase("soldout"), tcpostgres.WithUsername("soldout"), tcpostgres.WithPassword("soldout"),
@@ -54,7 +55,11 @@ func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
 	if err := db.Seed(ctx, pool, 3000, nil); err != nil {
 		t.Fatalf("seed: %v", err)
 	}
+	return ctx, pool
+}
 
+func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
+	ctx, pool := bookingTestDB(t)
 	eventID := uuid.MustParse("10000000-0000-4000-8000-000000000001")
 	venueID := uuid.MustParse("20000000-0000-4000-8000-000000000001")
 	svc := app.New(bookingpg.New(pool), fakeCatalog{eventID: eventID, venueID: venueID}, fakeQueue{}, fakePayment{}, fakeTickets{},
@@ -128,6 +133,9 @@ func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
 	if err != nil || !created || order.Status != api.OrderPending || order.AmountMinor != 100 {
 		t.Fatalf("create order: %+v created=%v err=%v", order, created, err)
 	}
+	if h.PriceMinor != nil {
+		t.Fatal("у брони обычного мероприятия не должно быть цены V2")
+	}
 	if again, created2, err := svc.CreateOrder(ctx, api.CreateOrderInput{HoldIDs: []uuid.UUID{h.ID}, UserID: user, IdempotencyKey: "k-1"}); err != nil || created2 || again.ID != order.ID {
 		t.Fatalf("повтор с тем же Idempotency-Key должен вернуть тот же заказ: %+v created=%v err=%v", again, created2, err)
 	}
@@ -157,7 +165,7 @@ func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
 	}
 }
 
-type fakeCatalog struct{ eventID, venueID uuid.UUID }
+type fakeCatalog struct{ eventID, venueID, sectorID uuid.UUID }
 
 func (f fakeCatalog) ListEvents(context.Context) ([]catalogapi.Event, error) { return nil, nil }
 func (f fakeCatalog) GetEvent(_ context.Context, id uuid.UUID) (catalogapi.Event, error) {
@@ -167,7 +175,7 @@ func (f fakeCatalog) GetEvent(_ context.Context, id uuid.UUID) (catalogapi.Event
 	return catalogapi.Event{ID: id, VenueID: f.venueID, SalesState: catalogapi.SalesOpen}, nil
 }
 func (f fakeCatalog) GetSeat(_ context.Context, seatID int64) (catalogapi.Seat, error) {
-	return catalogapi.Seat{ID: seatID, VenueID: f.venueID}, nil
+	return catalogapi.Seat{ID: seatID, VenueID: f.venueID, SectorID: f.sectorID}, nil
 }
 func (f fakeCatalog) SeatMap(context.Context, uuid.UUID) (catalogapi.SeatMap, error) {
 	return catalogapi.SeatMap{}, nil

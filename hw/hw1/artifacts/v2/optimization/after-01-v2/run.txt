@@ -1,0 +1,23 @@
+mode=baseline
+project=soldout-v2-baseline-1796570852-32809
+revision=422b14943015b85b0c46835cebe36021935ae270
+started_utc=2026-12-06T15:27:32Z
+seed_seats_per_event=4000
+psp_delay_ms=300
+psp_fail_rate=0
+eventbus_buffer=40000
+pgbouncer_default_pool_size=40
+pgbouncer_query_wait_timeout_s=5
+v2_rate=5
+v2_seconds=180
+v2_require_step=1
+storm_duration=2m
+storm_vus=1000
+command=soldout/tools/demo/v2-bench.sh baseline hw/hw1/artifacts/v2/optimization/after-01-v2 
+c5902356f57448f9184d5ac707634a195d18491193522e448d1e0f38a54905fc  k6/v2.js
+56db437ae43f0ff5c867b6f50f392c621fe6527c935bf4b8ed99d1dcbf04a236  tools/demo/v2-bench.sh
+bef76c67250f188838b99d9b757b2ef78e9e8785fd69178f21eb51d111ac27ef  tools/demo/v2-event.sql
+Docker Compose version v5.8.1
+docker_cpus=16 docker_mem_bytes=7950168064 arch=x86_64
+Linux 6.18.58.1-microsoft-standard-WSL2
+exit=0

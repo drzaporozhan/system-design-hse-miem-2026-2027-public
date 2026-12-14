@@ -1,0 +1,7 @@
+eventbus_queue_depth 949
+http_requests_total{method="GET",route="/v1/events/{id}/sectors/{sector_id}/seatmap",status="200"} 16244
+http_requests_total{method="POST",route="/v1/events/{id}/queue/join",status="200"} 65129
+http_requests_total{method="POST",route="/v1/events/{id}/queue/join",status="500"} 6
+http_requests_total{method="POST",route="/v1/holds",status="201"} 4000
+http_requests_total{method="POST",route="/v1/holds",status="409"} 61123
+http_requests_total{method="POST",route="/v1/holds",status="500"} 6
